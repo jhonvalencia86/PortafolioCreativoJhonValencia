@@ -934,7 +934,7 @@ window.JV_DECK = [
     theme: "light",
     tags: ["Product Owner", "Pagos", "Fintech", "IA"],
     short: "Prueba de Product Owner para ACH LAB: un MVP para que el pequeño comercio sepa, sin dudar, que el pago Bre-B entró.",
-    card: { template: "full", src: IMG + "ach-cobro-bre-b/card-ach.webp", hero: IMG + "ach-cobro-bre-b/hero-ach.webp", fit: "cover", heroFit: "cover", bg: "#2D0AA7", heroBg: "#2D0AA7", pos: "50% 45%", heroPos: "70% 50%", heroInk: "#FFFFFF", ar: "16 / 9" },
+    card: { template: "full", src: IMG + "ach-cobro-bre-b/card-ach.webp", hero: IMG + "ach-cobro-bre-b/hero-ach.webp", fit: "cover", heroFit: "cover", bg: "#2D0AA7", heroBg: "#2D0AA7", pos: "50% 30%", heroPos: "50% 0%", heroInk: "#FFFFFF", ar: "16 / 9" },
     lead: "Que la app del tendero sea la única prueba de pago.",
     facts: [
       ["AÑO", "2026"],
