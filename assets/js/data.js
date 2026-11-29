@@ -915,6 +915,78 @@ window.JV_DECK = [
     accent: "#151515",
     theme: "light",
     card: { template: "type" }
+  },
+
+  /* ---------------------------------------------------------------- ACH LAB */
+  {
+    number: "10",
+    id: "ach-cobro-bre-b",
+    kind: "project",
+    layout: "story",
+    published: true,
+    title: "COBRO BRE-B",
+    category: "PRODUCT OWNER · PAGOS INMEDIATOS",
+    year: "2026",
+    color: "#2D0AA7",
+    ink: "#FFFFFF",
+    accent: "#FF6B1C",
+    paper: "#F5F4FB",
+    theme: "light",
+    tags: ["Product Owner", "Pagos", "Fintech", "IA"],
+    short: "Prueba de Product Owner para ACH LAB: un MVP para que el pequeño comercio sepa, sin dudar, que el pago Bre-B entró.",
+    card: { template: "full", src: IMG + "ach-cobro-bre-b/card-ach.webp", hero: IMG + "ach-cobro-bre-b/hero-ach.webp", fit: "cover", heroFit: "cover", bg: "#2D0AA7", heroBg: "#2D0AA7", pos: "50% 45%", heroPos: "70% 50%", heroInk: "#FFFFFF", ar: "16 / 9" },
+    lead: "Que la app del tendero sea la única prueba de pago.",
+    facts: [
+      ["AÑO", "2026"],
+      ["TIPO", "Prueba práctica · Product Owner"],
+      ["INDUSTRIA", "Pagos inmediatos · Bre-B"],
+      ["MI ROL", "Discovery · Backlog · HU · Riesgos · Métricas"]
+    ],
+    story: [
+      { type: "note", text: "Prueba práctica desarrollada para el proceso de selección de Product Owner en ACH LAB, el laboratorio de innovación de ACH Colombia. Las cifras son las del caso entregado." },
+
+      { type: "text", label: "EL PROBLEMA", title: "El comercio no sabe si le pagaron.",
+        body: "El pago Bre-B es inmediato e irrevocable, pero el tendero solo lo ve en el historial. Confía en la pantalla del cliente o llama al call center. En tres meses los pagos fallidos y los reclamos crecieron más de siete veces, y el fraude con comprobante falso pasó de 1,4 a 4,5 por cada 10.000 pagos. Leí el reto como un vacío de confirmación, no como falta de comercios." },
+
+      { type: "cards", label: "EL MVP", colors: [["#2D0AA7", "#FFFFFF"], ["#FF6B1C", "#FFFFFF"], ["#C9F25B", "#1A0A5E"], ["#FFFFFF", "#2D0AA7"]],
+        title: "Cuatro historias que atacan el reclamo y el fraude.",
+        body: "Ocho historias priorizadas con WSJF: costo de demora (valor + urgencia + riesgo) dividido por tamaño. Entraron seis en dos sprints; estas son el núcleo.",
+        cards: [
+          ["Verificar un pago", "El tendero busca por monto y hora antes de entregar. Verde, ámbar o rojo, con botón para reportar el comprobante falso."],
+          ["Aviso con voz", "El celular dice en voz alta el monto de cada pago, incluso sin datos. El patrón que usa UPI en India contra el comprobante falso."],
+          ["Cobros de hoy", "Cada pago con su estado, sin buscar en el historial."],
+          ["“No veo mi pago”", "Autoservicio para resolver antes de llamar al call center."]
+        ] },
+
+      { type: "steps", label: "PLAN Y DECISIONES", title: "Seis semanas y una respuesta para cada área.",
+        body: "Lo que pidieron Comercial, Riesgo y Operaciones no cabía completo. A cada área le dije qué entra, qué no y qué le ofrezco a cambio.",
+        steps: [
+          ["Sprint 1", "Spike técnico, verificar pago, cobros de hoy, aviso con voz y “no veo mi pago”."],
+          ["Sprint 2", "Pago rechazado con motivo y Modo Cobrar con QR."],
+          ["Piloto", "Unos 500 comercios con más reclamos, en la semana 5."],
+          ["Salida", "Al 100 % y primera ola de la alianza, de a 2.000 comercios por semana."]
+        ] },
+
+      { type: "cards", label: "MÉTRICAS", colors: [["#FF6B1C", "#FFFFFF"], ["#2D0AA7", "#FFFFFF"], ["#C9F25B", "#1A0A5E"]],
+        title: "Una métrica dice si funcionó. Dos cuidan que no se rompa nada más.",
+        cards: [
+          ["11 → ≤6", "Reclamos por “pago no reflejado” por cada 1.000 pagos."],
+          ["4,5 → ≤2,0", "Fraude confirmado por cada 10.000 pagos."],
+          ["≥47 %", "Comercios con Llave que cobran: cuidar el riesgo no puede frenar el uso."]
+        ] },
+
+      { type: "deck", band: "black", label: "LA PRESENTACIÓN", title: "El caso completo.",
+        body: "Las seis láminas que presenté y el anexo sobre cómo usé la IA y qué decidí yo. Clic para ampliar.",
+        spec: "6 LÁMINAS + ANEXO · 16:9",
+        items: Array.from({ length: 7 }, (_, k) => ({ src: IMG + `ach-cobro-bre-b/slides/slide-${String(k + 1).padStart(2, "0")}.webp`, alt: k < 6 ? `Prueba ACH LAB · lámina ${k + 1}` : "Prueba ACH LAB · anexo de uso de IA", w: 1600, h: 900 })) },
+
+      { type: "text", label: "IA EN EL PROCESO", title: "Método primero, IA después.",
+        body: "Usé Claude, ChatGPT y Gamma para ordenar el análisis, recalcular indicadores, redactar borradores de las historias y retar mis puntajes. Las decisiones fueron mías: el problema como vacío de confirmación, el MVP, qué quedaba fuera y dónde poner el corte. Verifiqué cada cifra contra el caso.",
+        chips: ["WSJF", "Historias de usuario", "Dado / Cuando / Entonces", "Gestión de riesgos", "SARLAFT · KYC", "Métricas de producto"] }
+    ],
+    links: [
+      { label: "Ver presentación completa", url: "assets/docs/prueba-ach-lab-jhon-valencia.pdf", sub: "PDF" }
+    ]
   }
 ];
 
