@@ -115,12 +115,12 @@ window.JV_DECK = [
     lead: "Un hogar, una sola experiencia.",
     facts: [
       ["AÑO", "2026"],
-      ["TIPO", "Caso de negocio · Estratega de Marketing"],
+      ["TIPO", "Caso de negocio conceptual"],
       ["INDUSTRIA", "Seguros · Vivienda"],
       ["MI ROL", "Estrategia · Performance · IA · Piezas"]
     ],
     story: [
-      { type: "note", text: "Caso conceptual desarrollado para un proceso de selección. No es una campaña oficial de Seguros Bolívar. Las cifras del piloto son simuladas." },
+      { type: "note", text: "Caso conceptual. No es una campaña oficial de Seguros Bolívar. Las cifras del piloto son simuladas." },
 
       { type: "video", label: "EL COMERCIAL", title: "Ya tienes las llaves. Ahora, organicemos lo demás.",
         body: "La pieza de 10 segundos que resume la idea: la mudanza como momento de verdad y Bolívar como el acompañante que pone orden.",
@@ -933,17 +933,17 @@ window.JV_DECK = [
     paper: "#F5F4FB",
     theme: "light",
     tags: ["Product Owner", "Pagos", "Fintech", "IA"],
-    short: "Prueba de Product Owner para ACH LAB: un MVP para que el pequeño comercio sepa, sin dudar, que el pago Bre-B entró.",
+    short: "Caso de producto: un MVP para que el pequeño comercio sepa, sin dudar, que el pago Bre-B entró.",
     card: { template: "full", src: IMG + "ach-cobro-bre-b/card-ach.webp", hero: IMG + "ach-cobro-bre-b/hero-ach.webp", fit: "cover", heroFit: "cover", bg: "#2D0AA7", heroBg: "#2D0AA7", pos: "50% 30%", heroPos: "50% 0%", heroInk: "#FFFFFF", ar: "16 / 9" },
     lead: "Que la app del tendero sea la única prueba de pago.",
     facts: [
       ["AÑO", "2026"],
-      ["TIPO", "Prueba práctica · Product Owner"],
+      ["TIPO", "Caso de producto · MVP"],
       ["INDUSTRIA", "Pagos inmediatos · Bre-B"],
       ["MI ROL", "Discovery · Backlog · HU · Riesgos · Métricas"]
     ],
     story: [
-      { type: "note", text: "Prueba práctica desarrollada para el proceso de selección de Product Owner en ACH LAB, el laboratorio de innovación de ACH Colombia. Las cifras son las del caso entregado." },
+      { type: "note", text: "Caso conceptual. No es un producto oficial de ACH Colombia." },
 
       { type: "text", label: "EL PROBLEMA", title: "El comercio no sabe si le pagaron.",
         body: "El pago Bre-B es inmediato e irrevocable, pero el tendero solo lo ve en el historial. Confía en la pantalla del cliente o llama al call center. En tres meses los pagos fallidos y los reclamos crecieron más de siete veces, y el fraude con comprobante falso pasó de 1,4 a 4,5 por cada 10.000 pagos. Leí el reto como un vacío de confirmación, no como falta de comercios." },
@@ -978,14 +978,14 @@ window.JV_DECK = [
       { type: "deck", band: "black", label: "LA PRESENTACIÓN", title: "El caso completo.",
         body: "Las seis láminas que presenté y el anexo sobre cómo usé la IA y qué decidí yo. Clic para ampliar.",
         spec: "6 LÁMINAS + ANEXO · 16:9",
-        items: Array.from({ length: 7 }, (_, k) => ({ src: IMG + `ach-cobro-bre-b/slides/slide-${String(k + 1).padStart(2, "0")}.webp`, alt: k < 6 ? `Prueba ACH LAB · lámina ${k + 1}` : "Prueba ACH LAB · anexo de uso de IA", w: 1600, h: 900 })) },
+        items: Array.from({ length: 7 }, (_, k) => ({ src: IMG + `ach-cobro-bre-b/slides/slide-${String(k + 1).padStart(2, "0")}.webp`, alt: k < 6 ? `Cobro Bre-B · lámina ${k + 1}` : "Cobro Bre-B · anexo de uso de IA", w: 1600, h: 900 })) },
 
       { type: "text", label: "IA EN EL PROCESO", title: "Método primero, IA después.",
         body: "Usé Claude, ChatGPT y Gamma para ordenar el análisis, recalcular indicadores, redactar borradores de las historias y retar mis puntajes. Las decisiones fueron mías: el problema como vacío de confirmación, el MVP, qué quedaba fuera y dónde poner el corte. Verifiqué cada cifra contra el caso.",
         chips: ["WSJF", "Historias de usuario", "Dado / Cuando / Entonces", "Gestión de riesgos", "SARLAFT · KYC", "Métricas de producto"] }
     ],
     links: [
-      { label: "Ver presentación completa", url: "assets/docs/prueba-ach-lab-jhon-valencia.pdf", sub: "PDF" }
+      { label: "Ver presentación completa", url: "assets/docs/cobro-bre-b-jhon-valencia.pdf", sub: "PDF" }
     ]
   }
 ];
