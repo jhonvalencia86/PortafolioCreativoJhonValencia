@@ -158,7 +158,7 @@ footer{background:var(--pino);color:#b8c4bd;font-size:14px;display:flex;flex-wra
   <div class="acc"><a class="btn" href="https://wa.me/573102710894?text=Hola%20Jhon%2C%20abr%C3%AD%20tu%20regalo%20y%20quiero%20contarte%20de%20un%20proyecto.">Escribirme por WhatsApp</a><a class="btn l" href="https://jhonvalencia86.github.io/PortafolioCreativoJhonValencia/">Ver mi portafolio</a></div></div>
 </section>
 </main>
-<footer><span>Jhon Valencia Santana, Bogotá</span><span>Fotos de Navidad: Kari Shea, Annie Spratt, Joanna Kosinska, TJ Holowaychuk y otros, en Unsplash</span></footer>
+<footer><span>Jhon Valencia Santana, Bogotá</span><span id="visitas" hidden></span><span>Fotos de Navidad: Kari Shea, Annie Spratt, Joanna Kosinska, TJ Holowaychuk y otros, en Unsplash</span></footer>
 
 <script>
 (function(){
@@ -336,6 +336,14 @@ function cuadro(ahora){
   }
 }
 requestAnimationFrame(cuadro);
+
+// Visitas (GoatCounter, sin cookies). No se envía el nombre que va en ?para=
+var GC='https://jhonvalencia.goatcounter.com',real=/github\.io$/.test(location.hostname)&&!navigator.webdriver;
+function medirVisita(p,t,ev){if(real)new Image().src=GC+'/count?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'&r='+encodeURIComponent(document.referrer))+'&rnd='+Math.random().toString(36).slice(2)}
+medirVisita('/regalo','Regalo de Navidad');
+var abierto=false,io=setInterval(function(){if(!abierto&&P>.86){abierto=true;clearInterval(io);medirVisita('regalo-abierto','Regalo: lo abrió',true)}},400);
+document.querySelectorAll('main a').forEach(function(a){a.addEventListener('click',function(){var x=a.textContent.trim();medirVisita('regalo-boton: '+x,'Regalo: tocó "'+x+'"',true)})});
+fetch(GC+'/counter/'+encodeURIComponent('/regalo')+'.json').then(function(x){return x.ok?x.json():null}).then(function(j){if(!j)return;var v=String(j.count),e=$('visitas');e.textContent=v==='1'?'1 visita a este regalo':v+' visitas a este regalo';e.hidden=false}).catch(function(){});
 
 // "Ábrelo": hace todo el recorrido solo. Cualquier toque lo detiene.
 var auto=0;
