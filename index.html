@@ -218,22 +218,39 @@
   </script>
   <script>
     /* Contador público de visitas (GoatCounter → Settings → "Allow adding visitor counts"). Oculto si no responde. */
+    /* Se descuenta todo lo de /regalo/ (visitas y botones) para que cada página muestre solo lo suyo. */
     (function () {
-      var r = new XMLHttpRequest();
-      r.open("GET", "https://jhonvalencia.goatcounter.com/counter/TOTAL.json");
-      r.onload = function () {
-        try {
-          if (r.status !== 200) return;
-          var n = String(JSON.parse(r.responseText).count || "").replace(/[\s\u202f,]/g, ".");
-          if (!n || n === "0") return;
-          var el = document.createElement("div");
-          el.className = "visits"; el.setAttribute("aria-label", n + " visitas");
-          el.innerHTML = '<i aria-hidden="true"></i><b>' + n + '</b><span>visitas</span>';
-          document.body.appendChild(el);
-          requestAnimationFrame(function () { el.classList.add("is-on"); });
-        } catch (e) {}
-      };
-      r.send();
+      var base = "https://jhonvalencia.goatcounter.com/counter/";
+      var regalo = ["/regalo", "regalo-abierto"].concat(["Hablemos de tu proyecto", "Ver mi portafolio", "Contarle a Jhon",
+        "Quiero sacar mi idea", "Quiero perder menos clientes", "Quiero ordenar mi equipo", "Quiero vender más",
+        "Escribirme por WhatsApp"].map(function (t) { return "regalo-boton: " + t; }));
+      function leer(ruta, listo) {
+        var r = new XMLHttpRequest();
+        r.open("GET", base + encodeURIComponent(ruta) + ".json");
+        r.onload = function () {
+          var n = 0;
+          try { if (r.status === 200) n = parseInt(String(JSON.parse(r.responseText).count).replace(/\D/g, ""), 10) || 0; } catch (e) {}
+          listo(n);
+        };
+        r.onerror = function () { listo(0); };
+        r.send();
+      }
+      leer("TOTAL", function (total) {
+        if (!total) return;
+        var resta = 0, faltan = regalo.length;
+        regalo.forEach(function (ruta) {
+          leer(ruta, function (n) { resta += n; if (!--faltan) mostrar(total - resta); });
+        });
+      });
+      function mostrar(v) {
+        if (v < 1) return;
+        var n = String(v).replace(/\B(?=(\d{3})+$)/g, ".");
+        var el = document.createElement("div");
+        el.className = "visits"; el.setAttribute("aria-label", n + " visitas");
+        el.innerHTML = '<i aria-hidden="true"></i><b>' + n + '</b><span>visitas</span>';
+        document.body.appendChild(el);
+        requestAnimationFrame(function () { el.classList.add("is-on"); });
+      }
     })();
   </script>
   <script data-goatcounter="https://jhonvalencia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
