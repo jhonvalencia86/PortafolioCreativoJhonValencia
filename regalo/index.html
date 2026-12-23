@@ -346,7 +346,7 @@ medirVisita('/regalo','Regalo de Navidad');
 var abierto=false,io=setInterval(function(){if(!abierto&&P>.86){abierto=true;clearInterval(io);medirVisita('regalo-abierto','Regalo: lo abrió',true)}},400);
 document.querySelectorAll('main a').forEach(function(a){a.addEventListener('click',function(){var x=a.textContent.trim();medirVisita('regalo-boton: '+x,'Regalo: tocó "'+x+'"',true)})});
 // Si aún no hay dato (GoatCounter lo refresca cada rato), muestra al menos la visita actual
-fetch(GC+'/counter/'+encodeURIComponent('/regalo')+'.json?h='+Math.floor(Date.now()/6e5)).then(function(x){return x.json()}).then(function(j){var v=String(j.count);if(v==='0'||v==='1')v='1';$('visitas').textContent=v==='1'?'1 visita':v+' visitas'}).catch(function(){});
+fetch(GC+'/counter/'+encodeURIComponent('/regalo')+'.json?start=2026-01-01&end='+new Date(Date.now()+2*864e5).toISOString().slice(0,10)).then(function(x){return x.json()}).then(function(j){var v=String(j.count);if(v==='0'||v==='1')v='1';$('visitas').textContent=v==='1'?'1 visita':v+' visitas'}).catch(function(){});
 
 // "Ábrelo": hace todo el recorrido solo. Cualquier toque lo detiene.
 var auto=0;

@@ -224,9 +224,11 @@
       var regalo = ["/regalo", "regalo-abierto"].concat(["Hablemos de tu proyecto", "Ver mi portafolio", "Contarle a Jhon",
         "Quiero sacar mi idea", "Quiero perder menos clientes", "Quiero ordenar mi equipo", "Quiero vender más",
         "Escribirme por WhatsApp"].map(function (t) { return "regalo-boton: " + t; }));
+      /* Mismo rango en todas las consultas, para que la resta use datos de la misma hora. */
+      var hasta = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
       function leer(ruta, listo) {
         var r = new XMLHttpRequest();
-        r.open("GET", base + encodeURIComponent(ruta) + ".json");
+        r.open("GET", base + encodeURIComponent(ruta) + ".json?start=2026-01-01&end=" + hasta);
         r.onload = function () {
           var n = 0;
           try { if (r.status === 200) n = parseInt(String(JSON.parse(r.responseText).count).replace(/\D/g, ""), 10) || 0; } catch (e) {}
