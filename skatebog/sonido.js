@@ -20,6 +20,8 @@ export class Audio{
  tren(){if(this.c)for(const f of [311,392,466])this.nota(f,this.c.currentTime,.9,'sawtooth',.045)}
  pop(){if(!this.c)return;const t=this.c.currentTime;this.ruido(t,.05,1800,.5);this.nota(330,t,.06,'square',.13,this.m,140)}
  cae(v){if(!this.c)return;const t=this.c.currentTime;this.ruido(t,.09,500,Math.min(.6,.15+v*.05),this.m,'lowpass');this.ruido(t+.02,.05,2200,.16);this.nota(130,t,.1,'sine',.35,this.m,60)}
+ // Motor monocilíndrico: r de 0 a 1 son las revoluciones, v el volumen. Con v=0 se apaga.
+ moto(r,v){const c=this.c;if(!c)return;if(!this.mt){if(!v)return;const o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),F=c.createBiquadFilter(),g=c.createGain(),w=c.createWaveShaper(),k=new Float32Array(129);for(let i=0;i<129;i++)k[i]=Math.tanh((i/64-1)*4);w.curve=k;o.type='sawtooth';l.type='square';F.type='lowpass';F.Q.value=2;g.gain.value=0;const am=c.createGain();am.gain.value=.55;l.connect(lg).connect(am.gain);lg.gain.value=.45;o.connect(w).connect(am).connect(F).connect(g).connect(this.m);o.start();l.start();this.mt={o,l,F,g}}const t=c.currentTime,m=this.mt;m.o.frequency.setTargetAtTime(38+r*70,t,.05);m.l.frequency.setTargetAtTime(11+r*24,t,.05);m.F.frequency.setTargetAtTime(170+r*520,t,.06);m.g.gain.setTargetAtTime(v*.26,t,.05);if(!v){const q=m;this.mt=null;setTimeout(()=>{q.o.stop();q.l.stop()},500)}}
  golpe(){if(!this.c)return;const t=this.c.currentTime;for(let i=0;i<4;i++)this.ruido(t+i*.11,.13,700,.5-i*.1,this.m,'lowpass')}
  truco(n){if(this.c)this.nota(520*2**(Math.min(12,n)/12),this.c.currentTime,.12,'triangle',.13)}
  cobra(g){if(!this.c)return;const t=this.c.currentTime;[523,659,784,g>4000?1047:784].forEach((f,i)=>this.nota(f,t+i*.06,.16,'triangle',.14))}
