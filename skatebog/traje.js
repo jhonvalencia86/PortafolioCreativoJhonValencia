@@ -2,8 +2,8 @@
 import * as T from 'three'
 const {PI,sin,cos,min,max,abs,sqrt}=Math,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
 export const GENTE=[
- {f:'jhxn',n:'JHXN',c:'Bogotá, COL',e:39,r:'Street y park',st:'Regular',d:'Mezcla la calle, la montaña y la cultura local. Siempre busca nuevos spots, retos y trucos imposibles.',esp:'Bogotá Flip',ed:'Kickflip con giro completo: más puntos y combo.',s:{vel:80,con:85,sal:78,tru:92,res:75}},
- {f:'ferru',n:'FERRU',c:'Bogotá, COL',e:36,r:'Skater y músico',st:'Regular',d:'Skater, guitarrista y buscador de spots. Vive entre el skate, los riffs y la escena alternativa.',esp:'Riff Grind',ed:'Grind largo con riff: más puntos y sube el hype.',s:{vel:78,con:80,sal:82,tru:88,res:76}}]
+ {f:'jhxn',n:'JHXN',c:'Bogotá, COL',r:'Street y park',st:'Regular',d:'Mezcla la calle, la montaña y la cultura local. Siempre busca nuevos spots, retos y trucos imposibles.',esp:'Bogotá Flip',ed:'Kickflip con giro completo: más puntos y combo.',s:{vel:80,con:85,sal:78,tru:92,res:75}},
+ {f:'ferru',n:'FERRU',c:'Bogotá, COL',r:'Skater y músico',st:'Regular',d:'Skater, guitarrista y buscador de spots. Vive entre el skate, los riffs y la escena alternativa.',esp:'Riff Grind',ed:'Grind largo con riff: más puntos y sube el hype.',s:{vel:78,con:80,sal:82,tru:88,res:76}}]
 export const ATR=[['vel','Velocidad'],['con','Control'],['sal','Salto'],['tru','Trucos'],['res','Resistencia']]
 const COL=['#f2efe6','#15161a','#d4212a','#ffc814','#1b4fa8','#2f8a4c','#ff6a1f','#ef7fb0','#6b3fa0','#35b6c4','#7a4a2a','#6d747c','#3b3b42','#3c3d30','#1f5a36']
 export const OPC={
