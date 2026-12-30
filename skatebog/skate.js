@@ -222,11 +222,11 @@ let gA=[],gP=0,gI=-1;const tipoM=g=>/xbox|xinput|045e/i.test(g.id)?'xb':'ps'
 addEventListener('gamepadconnected',e=>{gI=e.gamepad.index;pintaC(tipoM(e.gamepad))});addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index!==gI)return;gI=-1;gA=[];if(gP){gP=0;pal.x=pal.y=0}saltoOff();B.g=0;pintaC();pausa()})
 function mando(){if(gI<0)return;const g=navigator.getGamepads?.()[gI];if(!g)return;const b=g.buttons.map(q=>q.pressed||q.value>.4),baja=i=>b[i]&&!gA[i],sube=i=>!b[i]&&gA[i];let x=g.axes[0]||0,y=g.axes[1]||0;if(hypot(x,y)<.22)x=y=0;if(b[14])x=-1;if(b[15])x=1;if(b[12])y=-1;if(b[13])y=1
  if(modo==='juego'){if(pal.id===null&&(x||y||gP)){pal.x=x;pal.y=y;gP=x||y?1:0}if(g.buttons.some((_,i)=>baja(i)))corta();if(baja(0))saltoOn();if(sube(0))saltoOff();if(baja(2))pideTruco=.15;if(baja(7)||baja(5))B.g=1;if((sube(7)||sube(5))&&!b[7]&&!b[5])B.g=0;if(baja(3))son.pasa(1);if(baja(9))pausa()}
- else if(modo==='pausa'){if(baja(9)||baja(0)||baja(1))seguir()}else if(modo==='menu'&&!ocup&&$('opc').hidden&&$('cre').hidden){if((baja(0)||baja(9))&&!$('ir').disabled)jugar();if(baja(14)||baja(15))va((NV.n+(b[15]?1:-1)+NIVELES.length)%NIVELES.length)}
+ else if(modo==='pausa'){if(baja(9)||baja(0)||baja(1))seguir()}else if(modo==='menu'&&!ocup&&$('opc').hidden&&$('cre').hidden&&$('ter').hidden){if((baja(0)||baja(9))&&!$('ir').disabled)jugar();if(baja(14)||baja(15))va((NV.n+(b[15]?1:-1)+NIVELES.length)%NIVELES.length)}
  gA=b}
 let ocup=false
 async function va(i){if(ocup||NV.n===i&&modo==='menu')return;ocup=true;$('pau').hidden=true;$('hud').hidden=true;$('ini').hidden=false;$('ir').disabled=$('bv').disabled=true;$('ir').textContent='Cargando…';for(const b of $('niv').children)b.disabled=true;try{await ponNivel(i)}finally{ocup=false}guarda.ult=NV.id;graba();menu();listo()}
-const listo=()=>{$('ir').disabled=$('bv').disabled=false;$('ir').textContent='A patinar'}
+const listo=()=>{$('ir').disabled=$('bv').disabled=false;$('ir').textContent='Press start'}
 // ---------- Vestidor ----------
 const TAB=[['Quién',[['quien','gente']]],['Chrome Lovers',[['x','merch']]],['Arriba',[['mang','chips',OPC.mang],['topT','chips',OPC.topT],['topC','col','Color'],['topC2','col','Segundo color'],['est','chips',OPC.est]]],['Abajo',[['panT','chips',OPC.panT],['panC','col','Pantalón'],['panC2','col','Segundo color'],['zapC','col','Zapatos']]],['Cabeza',[['cab','chips',OPC.cab],['cabC','col','Color'],['cara','chips',OPC.cara],['caraC','col','Color de la cara'],['pelC','col','Pelo']]],['Accesorios',[['cue','chips',OPC.cue],['cueC','col','Color']]],['Tabla',[['tabla','tablas'],['ruedas','col','Ruedas'],['lija','col','Lija']]]],NT=['Bogotá','Zona amarilla','Metro','Mala hora','Jaguar','Tejido','Monserrate','Muzo','2600 metros','Cóndor','Sin permiso','Pura costa','Corona','Riff','Chrome Lovers','Tormenta']
 let tab=0,vg=.0,vd=null
@@ -250,8 +250,8 @@ function pintaR(){const v=!son.a.paused;$('rt').firstElementChild.innerHTML=v?IC
 son.a.addEventListener('play',pintaR);son.a.addEventListener('pause',pintaR)
 const prende=()=>{if(!son.mus)son.mus=true;son.inicia();son.calla(false)}
 $('rt').onclick=()=>{if(son.a.paused)prende();else son.musica();pintaR()};$('ra').onclick=()=>{prende();son.pasa(-1)};$('rn').onclick=()=>{prende();son.pasa(1)}
-$('bo2').onclick=()=>{pintaR();$('og').textContent=$('gf').textContent;$('opc').hidden=false};$('om').onclick=()=>{son.a.paused&&!son.c?prende():son.musica();pintaR()};$('og').onclick=()=>$('gf').click();$('cr').onclick=()=>$('cre').hidden=false
-for(const h of [$('opc'),$('cre')]){h.onclick=e=>{if(e.target===h||e.target.className==='cie')h.hidden=true};addEventListener('keydown',e=>{if(e.code==='Escape')h.hidden=true})}
+$('bo2').onclick=()=>{pintaR();$('og').textContent=$('gf').textContent;$('opc').hidden=false};$('om').onclick=()=>{son.a.paused&&!son.c?prende():son.musica();pintaR()};$('og').onclick=()=>$('gf').click();$('cr').onclick=()=>$('cre').hidden=false;$('te').onclick=()=>$('ter').hidden=false
+for(const h of [$('opc'),$('cre'),$('ter')]){h.onclick=e=>{if(e.target===h||e.target.className==='cie')h.hidden=true};addEventListener('keydown',e=>{if(e.code==='Escape')h.hidden=true})}
 
 $('rp').onclick=()=>$('mia').click();$('mia').onchange=e=>{son.inicia();const n=son.mias(e.target.files);avisa(n?`${n} ${n===1?'canción cargada':'canciones cargadas'}`:'No encontré audio en ese archivo');e.target.value=''}
 addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat&&son.c)son.pasa(1)})
