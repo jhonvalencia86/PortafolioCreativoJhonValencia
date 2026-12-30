@@ -5,6 +5,7 @@ const {PI,sin,cos,min,max,abs,hypot,atan2}=Math
 // [tipo, x, z, ancho, largo, giro, color]
 const CAN={
  gilma:[['ovalo',12,-122,52,100,.32,'#2f8fd0'],['futbol',128,88,72,96,.38],['multi',-6,62,60,26,-.35,'#2f7fc0'],['multi',88,-52,16,28,.3,'#2f8fd0']],
+ olaya:[['futbol',-60,86,75,117,.694],['multi',46,46,27,51,-.9,'#8a8e93']],
  arena:[['futbol',-92,26,40,60,.5],['futbol',172,150,72,100,.2]],
  tunal:[['ovalo',88,-66,46,92,1.08,'#b9b6b0'],['multi',172,-12,24,42,-1.05,'#d9d4c6'],['multi',-104,-96,30,44,.5,'#8d8a86']],
  sancris:[['multi',-62,-24,34,40,.1,'#8d8a86'],['multi',-104,-26,30,34,.1,'#8d8a86']],
@@ -13,7 +14,7 @@ const CAN={
  milenio:[['futbol',122,128,60,92,-.32],['ovalo',192,-4,34,74,-.2,'#2f8fd0'],['multi',-30,320,24,44,.4,'#2f7fc0'],['multi',-30,140,20,50,0,'#2f8fd0'],['pumptrack',118,30,30,46,.6]],
  guavio:[['multi',-58,-4,18,30,.1,'#4a7fb0']],b72:[],
  fontanar:[['arena',14,-46,46,50,0],['futbol',-22,138,56,96,.22],['ovalo',-82,158,36,88,0,'#e39a24'],['multi',56,108,18,34,.2,'#2f8fd0'],['multi',104,96,30,40,.2,'#2f8fd0']]}
-const SEN={tunal:[[[-60,-90],[-100,-20],[-104,40],[-70,100],[0,112],[70,96],[140,60],[230,44]],[[8,-78],[60,-20],[104,16],[140,60]]],
+const SEN={olaya:[[[-95,-18],[-52,-16],[-16,-36],[26,-48],[70,-66]],[[-52,-16],[-62,10]],[[34,-46],[52,-18],[78,4]]],tunal:[[[-60,-90],[-100,-20],[-104,40],[-70,100],[0,112],[70,96],[140,60],[230,44]],[[8,-78],[60,-20],[104,16],[140,60]]],
  milenio:[[[66,-60],[66,320]],[[-130,74],[230,74]],[[-90,-60],[-90,320]],[[-130,200],[230,200]]],
  fontanar:[[[-90,30],[52,20],[120,-60],[170,-80]],[[54,30],[70,100],[60,210]],[[-110,60],[-60,44]]],gilma:[[[-70,-34],[60,-40],[160,-10]],[[56,-36],[70,40],[150,60]]],granada:[[[48,30],[34,-40],[42,-150]],[[-52,20],[-60,-150]]],sancris:[[[-140,46],[-60,44],[-10,70],[16,110]]]}
 const EDI={fontanar:[[-62,284,102,44,.22,11.5,'#e3e5e3'],[-140,284,42,42,.22,11.5,'#e3e5e3']],gilma:[[-60,-50,13,32,0,4.3,'#93a3ad']],milenio:[[-118,-30,14,40,0,9,'#cfc8bb']]}
@@ -44,6 +45,9 @@ export function sitio(W,NV,D,R,cl,alta){
  // Coliseo redondo junto al parque de la Arena.
  if(NV.id==='arena'){const x=-14,z=112,r=56,n=72;for(let i=0;i<n;i++){const a=i*2*PI/n,b=(i+1)*2*PI/n,e=(a+b)/2,Pn=(t,R1,y)=>[x+cos(t)*R1,y,z+sin(t)*R1],an=(R0,y0,R1,y1,co,cap)=>{const l=hypot(R0-R1,y1-y0),k=(y1-y0)/l,y=(R0-R1)/l,L=2*PI*r/n/ESC;M.cuad([Pn(b,R0,y0),Pn(a,R0,y0),Pn(a,R1,y1),Pn(b,R1,y1)],[cos(e)*k,y,sin(e)*k],[i*L,y0/ESC,(i+1)*L,y0/ESC,(i+1)*L,y1/ESC,i*L,y1/ESC],co,cap)};an(r-7,0,r-7,5.2,C('#4b565e'),K.granito);an(r,5,r+3,14,C(i%2?'#dfe2e4':'#d2d6d9'),K.concreto);an(r+3,14,r+3,16.4,C(cl.noche?'#38d6ff':'#2a4a66'),K.liso);an(r+3,16.4,r-10,19.5,C('#eef0f1'),K.zinc);an(r-10,19.5,0,25,C('#f6f7f8'),K.zinc);if(i%3===0){const p=Pn(a,r-1.5,2.5);M.caja(p[0],2.5,p[2],.9,5,.9,-a,C('#cfcbc2'),K.concreto)}
    an(r,5,r-7,5.2,C('#8b9298'),K.concreto)}}
+ if(NV.id==='olaya')for(let k=0;k<3;k++){const d=40.2+k*1.05,x=-60+cos(.694)*d,z=86-sin(.694)*d;M.caja(x,.2+k*.18,z,1.05,.4+k*.36,112,.694,C(k%2?'#cfcbc2':'#bdb9b0'),K.concreto)}
+ // Arcoíris al fondo, hacia los cerros.
+ if(NV.arco){const n=96,co=['#7a4fd0','#3f6fe0','#35b0c9','#4fc26a','#f1e04a','#f39a3a','#e2473f'],p=[],c=[],x=[];for(let i=0;i<=n;i++){const a=PI*i/n;for(let j=0;j<9;j++){const r=232+j*3.4,q=C(co[max(0,min(6,j-1))]).multiplyScalar(j===0||j===8?0:.2*sin(PI*j/8));p.push(cos(a)*r,sin(a)*r-40,0);c.push(q.r,q.g,q.b);if(i<n&&j<8){const b=i*9+j;x.push(b,b+1,b+9,b+1,b+10,b+9)}}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setIndex(x);const o=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide}));const dx=250,dz=-250;o.position.set(dx,0,dz);o.rotation.y=atan2(-dx,-dz);o.renderOrder=2;G.add(o)}
  // ---------- Malla con puerta ----------
  const po=[],Ml=new Malla(1200),pt=NV.salida;let u=0,pu=0,bd=1e9;for(let i=0;i<n;i++){const d=hypot(con[i][0]-pt[0],con[i][1]-pt[1]);if(d<bd){bd=d;pu=i}}
  for(let i=0;i<n;i++){const a=of(i,.12),b=of(i+1,.12),L=hypot(b[0]-a[0],b[1]-a[1]);if(L<.01)continue;W.muro(con[i],con[(i+1)%n]);M.caja((a[0]+b[0])/2,.13,(a[1]+b[1])/2,.2,.26,L+.08,atan2(b[0]-a[0],b[1]-a[1]),C('#cfcbc2'),K.concreto)

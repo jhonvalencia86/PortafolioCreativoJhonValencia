@@ -1,6 +1,6 @@
 # Skate Bogotá Pro
 
-Juego 3D de skate en Bogotá que corre en el navegador, en computador y celular. Se patina con **JHXN** o **FERRU** por 14 escenarios: diez skateparks reales de la ciudad, la ciclovía de la Séptima y la Caracas bajo el metro.
+Juego 3D de skate en Bogotá que corre en el navegador, en computador y celular. Se patina con **JHXN** o **FERRU** por 15 escenarios: once skateparks reales de la ciudad, la ciclovía de la Séptima y la Caracas bajo el metro.
 
 Creado por **Jhon Valencia Santana**.
 
