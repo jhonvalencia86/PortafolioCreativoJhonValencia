@@ -1,6 +1,7 @@
 // Lo que rodea cada skatepark: pasto, senderos, malla, canchas, murales, letrero y luces.
 import {T,Malla,C,K,ESC,azar,RUIDO} from './mundo.js'
 import {contorno,dentro} from './bowl.js'
+import {playa,matArena} from './playa.js'
 const {PI,sin,cos,min,max,abs,hypot,atan2}=Math
 // [tipo, x, z, ancho, largo, giro, color]
 const CAN={
@@ -26,7 +27,7 @@ export function sitio(W,NV,D,R,cl,alta){
  const mal=(m,mat,s=true)=>{if(!m.k)return;const o=new T.Mesh(m.geo(mat!==W.mat.muro),mat);o.castShadow=s;o.receiveShadow=true;G.add(o);return o}
  const mp=new T.MeshStandardMaterial({map:R.pasto,vertexColors:true,roughness:1});mp.onBeforeCompile=s=>{s.vertexShader='varying vec3 vPm;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vPm=(modelMatrix*vec4(position,1.)).xyz;');s.fragmentShader=RUIDO+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  float g1=fbm(vPm.xz*.045),g2=fbm(vPm.xz*.6+9.);float lu=dot(diffuseColor.rgb,vec3(.3,.6,.1));vec3 ve=mix(vec3(.62,1.06,.3),vec3(.95,1.02,.42),smoothstep(.35,.75,g1));diffuseColor.rgb=mix(diffuseColor.rgb,lu*ve*1.25,.82)*(.72+.55*g2);`)};mp.customProgramCacheKey=()=>'pasto';const A=new Malla(2000),S=new Malla(2000),F=new Malla(2000)
- A.planoH(D.verde,[con],.004,C('#ffffff'),3.6);mal(A,mp,false)
+ A.planoH(D.verde,[con],.004,C('#ffffff'),3.6);mal(A,NV.playa?matArena():mp,false)
  // Sendero de ladrillo alrededor de la placa.
  const n=con.length,N=con.map((p,i)=>{const a=con[(i+n-1)%n],b=con[(i+1)%n],l=hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[1]-a[1])/l,-(b[0]-a[0])/l]}),sg=dentro(con,con[0][0]+N[0][0]*.3,con[0][1]+N[0][1]*.3)?-1:1;for(const q of N){q[0]*=sg;q[1]*=sg}
  const of=(i,d)=>[con[i%n][0]+N[i%n][0]*d,con[i%n][1]+N[i%n][1]*d],la=C('#c98a72')
@@ -56,8 +57,8 @@ export function sitio(W,NV,D,R,cl,alta){
  {const o=new T.Mesh(Ml.geo(true),new T.MeshStandardMaterial({color:'#23282c',roughness:.35,metalness:.7}));o.castShadow=true;G.add(o)
   const pm=new T.MeshStandardMaterial({color:'#23282c',roughness:.35,metalness:.7}),q=new T.InstancedMesh(new T.CylinderGeometry(.032,.032,1.06,7).translate(0,.53,0),pm,po.length),d=new T.Object3D();po.forEach((p,i)=>{d.position.set(p[0],0,p[1]);d.updateMatrix();q.setMatrixAt(i,d.matrix)});q.castShadow=true;G.add(q)}
  // ---------- Murales y afiches por fuera de la malla ----------
- const cada=Math.floor(n/5)||1;for(let k=0;k<5;k++){const i=(pu+Math.floor((k+.5)*n/5))%n,p=of(i,4.3),nx=-N[i][0],nz=-N[i][1],g=atan2(nx,nz),tx=cos(g),tz=-sin(g),w=3.6,h=2.7;if(n<20&&k===4)continue;M.caja(p[0],h/2,p[1],w*2,h,.24,g,C('#d9d3c6'),K.concreto);const f=(s0,s1,e)=>[[p[0]+tx*s0+nx*e,.12,p[1]+tz*s0+nz*e],[p[0]+tx*s1+nx*e,.12,p[1]+tz*s1+nz*e],[p[0]+tx*s1+nx*e,h-.12,p[1]+tz*s1+nz*e],[p[0]+tx*s0+nx*e,h-.12,p[1]+tz*s0+nz*e]];O.cuad(f(-w+.15,w-.15,.14),[nx,0,nz],W.uvL('bq'+k%3),C('#fff'));W.muro([p[0]-tx*w,p[1]-tz*w],[p[0]+tx*w,p[1]+tz*w])}
- verde(W,NV,R,n,pu,of,N,M,alta)
+ const cada=Math.floor(n/5)||1;for(let k=0;k<5;k++){const i=(pu+Math.floor((k+.5)*n/5))%n,p=of(i,4.3),nx=-N[i][0],nz=-N[i][1],g=atan2(nx,nz),tx=cos(g),tz=-sin(g),w=3.6,h=2.7;if(n<20&&k===4||NV.playa&&N[i][1]>-.3)continue;M.caja(p[0],h/2,p[1],w*2,h,.24,g,C('#d9d3c6'),K.concreto);const f=(s0,s1,e)=>[[p[0]+tx*s0+nx*e,.12,p[1]+tz*s0+nz*e],[p[0]+tx*s1+nx*e,.12,p[1]+tz*s1+nz*e],[p[0]+tx*s1+nx*e,h-.12,p[1]+tz*s1+nz*e],[p[0]+tx*s0+nx*e,h-.12,p[1]+tz*s0+nz*e]];O.cuad(f(-w+.15,w-.15,.14),[nx,0,nz],W.uvL('bq'+k%3),C('#fff'));W.muro([p[0]-tx*w,p[1]-tz*w],[p[0]+tx*w,p[1]+tz*w])}
+ if(NV.playa)playa(W,NV,R,cl,alta,con,dentro);else verde(W,NV,R,n,pu,of,N,M,alta)
  // ---------- Letrero de entrada ----------
  {const i=pu,p=of(i,3.6),nx=-N[i][0],nz=-N[i][1],g=atan2(nx,nz);const t=lienzo(1024,256,(x,w,h)=>{x.fillStyle='#d3202b';x.fillRect(0,0,w,h);x.fillStyle='#0002';for(let a=0;a<w;a+=14)for(let b=0;b<h;b+=14){x.beginPath();x.arc(a+(b/14%2)*7,b,2+4*a/w,0,7);x.fill()}x.fillStyle='#fff8ea';x.textAlign='center';x.textBaseline='middle';let s=150;do x.font=`${s--}px "Pirata One",serif`;while(x.measureText(NV.corto).width>930);x.fillText(NV.corto,w/2,h/2-18);x.font='700 38px "Barlow Condensed",sans-serif';x.fillText(NV.barrio.toUpperCase()+' · BOGOTÁ',w/2,h-36)});const m=new T.MeshStandardMaterial({map:t,emissive:'#fff',emissiveMap:t,emissiveIntensity:cl.noche?.7:.12,roughness:.5}),pm=new T.MeshStandardMaterial({color:'#1b1d20',roughness:.4,metalness:.5}),o=new T.Mesh(new T.BoxGeometry(8,2,.2),[pm,pm,pm,pm,m,m]);o.position.set(p[0],4.4,p[1]);o.rotation.y=g;o.castShadow=true;G.add(o);for(const s of [-3.7,3.7]){const q=new T.Mesh(new T.CylinderGeometry(.11,.11,5.4,10),pm);q.position.set(p[0]+cos(g)*s,2.7,p[1]-sin(g)*s);q.castShadow=true;G.add(q)}}
  mal(S,W.mat.and,false);{const o=mal(P,W.mat.pinta,false);if(o)o.renderOrder=3}mal(M,W.mat.muro);mal(O,W.mat.opaco,false)

@@ -1,6 +1,6 @@
 # Skate Bogotá Pro
 
-Juego 3D de skate en Bogotá que corre en el navegador, en computador y celular. Se patina con **JHXN** o **FERRU** por 15 escenarios: once skateparks reales de la ciudad, la ciclovía de la Séptima y la Caracas bajo el metro.
+Juego 3D de skate en Bogotá que corre en el navegador, en computador y celular. Se patina con **JHXN** o **FERRU** por 16 escenarios: once skateparks reales de la ciudad, uno en la playa, la ciclovía de la Séptima y la Caracas bajo el metro.
 
 Creado por **Jhon Valencia Santana**.
 
@@ -37,7 +37,7 @@ Luego abre http://localhost:8000. Hace falta internet, porque Three.js y las let
 - `skate.js`: juego, cámara, misiones, trucos y pantalla de personajes
 - `skater.js`: animación del personaje
 - `traje.js`: personajes, ropa y accesorios
-- `niveles.js`, `parque.js`, `bowl.js`, `sitio.js`: escenarios
+- `niveles.js`, `parque.js`, `bowl.js`, `sitio.js`, `playa.js`: escenarios
 - `mundo.js`, `metro.js`, `modelos.js`: ciudad, metro y carga de modelos
 - `sonido.js` y los `.mp3`: efectos y radio
 
