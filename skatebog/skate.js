@@ -8,6 +8,7 @@ import {contorno,dentro,Hueco} from './bowl.js'
 import {sitio,puestos,limpia} from './sitio.js'
 import {Ciclista} from './ciclista.js'
 import {Audio} from './sonido.js'
+import {graf} from './graf.js'
 import {BASE,LOOKS,OPC,GENTE,ATR,MERCH} from './traje.js'
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js'
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js'
@@ -192,6 +193,7 @@ async function ponNivel(n){modo='carga';if(W){E.remove(W.grupo);W.grupo.traverse
  E.fog.color.set(cl.niebla);E.background.set(cl.niebla);E.fog.near=cl.cerca;E.fog.far=alta?cl.lejos:cl.lejos*.7;hemi.color.set(cl.hc);hemi.groundColor.set(cl.hs);hemi.intensity=cl.hi;sol.color.set(cl.sc);sol.intensity=cl.si;E.environmentIntensity=cl.env;R3.toneMappingExposure=cl.exp;for(const f of focos)f.intensity=0;if(bloom){bloom.strength=cl.noche?.4:.16;bloom.threshold=cl.noche?.85:.94}
  if(PK){D.hueco=contorno(NV);D.cerros=NV.cerros;D.playa=NV.playa;limpia(NV,D)}
  W=construir(D,E,R,alta,cl);Me=PK||CV?{pilas:[],tren:new T.Object3D()}:metro(W,R,NV,cl,alta);Pq=parque(W,NV.piezas,cl,alta,NV,R);if(PK)Si=sitio(W,NV,D,R,cl,alta);if(CV)abreCiclovia()
+ graf(W,NV,R,Pq,Si,cl,PK)
  flota=new Flota(W.grupo,R.veh,R.bin,alta);quietos=PK?parqueados(D):Pq.taxis.map(q=>({k:'picanto3',color:C('#f0b400'),x:q.x,z:q.z,a:q.a,yo:1}));if(!PK)for(const e of [-1,1])[['buseta','#1c4f9c',-10],['logan2','#d5d6d6',9.5],['nmax','#e3262e',5],['spin','#1b1d20',12.8]].forEach(([k,c,x],i)=>quietos.push({k,color:C(c),x,z:e*(293+i%2),a:PI/2+(i-1)*.1}));const cu={};for(const v of quietos)cu[v.k]=(cu[v.k]||0)+1;flota.prepara(R.bin,cu)
  letras();if(!PK)luces();skr=new Skater(R,guarda.L);E.add(skr.G);publico()
  est={};puntos=0;espe=0;S.riff=0;S.flow=0;combo={l:[],pts:0,t:0};carrera=null;tren.z=500;tren.dir=-1;alinicio();S.v=0;S.est='suelo';S.fakie=false;S.vys=0;S.sl=0;S.carga=0;S.fl=null;S.gr=null;S.grab=0;S.nariz=0;S.U.set(0,1,0);q0=true;$('sig').hidden=true;$('zona').textContent=NV.nombre;$('pts').textContent='0';$('rel').hidden=true;verCombo();for(const x of $('let').children)x.classList.remove('ok');$('let').hidden=!NV.letras;pintaM();R3.compile(E,cam)}

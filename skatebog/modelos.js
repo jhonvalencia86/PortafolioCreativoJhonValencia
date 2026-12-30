@@ -7,13 +7,13 @@ const lin=Float32Array.from({length:256},(_,i)=>{const c=i/255;return c<=.04045?
 const tex=(im,srgb,rep)=>{const t=new T.Texture(im);t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.needsUpdate=true;return t}
 
 export async function cargar(alta,avance){
- let listo=0;const personas=alta?['jhxn','ferru','leo','hombre04','hombre12','mujer08','mujer11','hombre20','mujer07','mujer05','hombre05']:['jhxn','ferru','leo','hombre04','hombre12','mujer08','mujer11','mujer07'],total=25+personas.length,ya=x=>{avance(++listo/total);return x}
+ let listo=0;const personas=alta?['jhxn','ferru','leo','hombre04','hombre12','mujer08','mujer11','hombre20','mujer07','mujer05','hombre05']:['jhxn','ferru','leo','hombre04','hombre12','mujer08','mujer11','mujer07'],total=27+personas.length,ya=x=>{avance(++listo/total);return x}
  const pide=async(u,k)=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r[k]()}
  // Las mallas viajan comprimidas y en base64 dentro de un JSON.
  const bytes=async u=>{const [t]=await pide(u,'json'),s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
  const lector=new GLTFLoader();lector.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return {name:'imagen'}})
  const img=async u=>{const b=await pide(u,'blob'),o=URL.createObjectURL(b),i=new Image();i.src=o;await i.decode();return ya(i)}
- const extra=Promise.all([...['jhxn','ferru','leo'].map(n=>img('m_'+n+'.webp')),img('estampados.webp'),img('tablas.webp'),img('afiches.webp'),pide('medias.json','json').then(ya),img('losa.webp'),img('corona.webp'),img('merch.webp')])
+ const extra=Promise.all([...['jhxn','ferru','leo'].map(n=>img('m_'+n+'.webp')),img('estampados.webp'),img('tablas.webp'),img('afiches.webp'),pide('medias.json','json').then(ya),img('losa.webp'),img('corona.webp'),img('merch.webp'),img('grafmuro.webp'),img('grafpiso.webp')])
  const [asf,asfN,and,andN,pasto,hojas,hojas2,lam,lamT,cielo,mur,rel,vj,vb,...gl]=await Promise.all([...['asfalto.webp','asfaltoN.webp','anden.webp','andenN.webp','pasto.webp','hojas.webp','hojas2.webp','lamina.webp'].map(img),pide('lamina.json','json').then(ya),...['cielo.jpg','muros.webp','relieve.webp'].map(img),pide('vehiculos.json','json').then(ya),
   bytes('vehiculosMalla.json').then(ya),
   ...personas.map(async n=>{return ya(await lector.parseAsync(await bytes(n+'.json'),''))})])
@@ -21,7 +21,7 @@ export async function cargar(alta,avance){
  const S=alta?512:256,NC=17,dat=new Uint8Array(S*S*4*NC),c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});for(let k=0;k<NC;k++){g.drawImage(mur,0,k*512,512,512,0,0,S,S);const a=g.getImageData(0,0,S,S).data;g.drawImage(rel,0,k*512,512,512,0,0,S,S);const b=g.getImageData(0,0,S,S).data,o=k*S*S*4;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=((S-1-y)*S+x)*4,j=o+(y*S+x)*4;dat[j]=a[i];dat[j+1]=a[i+1];dat[j+2]=a[i+2];dat[j+3]=b[i]}}
  const muros=new T.DataArrayTexture(dat,S,S,NC);muros.format=T.RGBAFormat;muros.colorSpace=T.SRGBColorSpace;muros.wrapS=muros.wrapT=T.RepeatWrapping;muros.minFilter=T.LinearMipmapLinearFilter;muros.magFilter=T.LinearFilter;muros.generateMipmaps=true;muros.anisotropy=alta?8:4;muros.needsUpdate=true
  const ex=await extra,mk=i=>{const t=tex(ex[i],0);t.flipY=false;return t}
- return {mas:[0,1,2].map(mk),est:tex(ex[3],1),tablas:tex(ex[4],1),afiches:tex(ex[5],1),medias:ex[6],losa:tex(ex[7],0,1),corona:tex(ex[8],1),merch:tex(ex[9],1),muros,asfalto:tex(asf,1,1),asfaltoN:tex(asfN,0,1),anden:tex(and,1,1),andenN:tex(andN,0,1),pasto:tex(pasto,1,1),hojas:tex(hojas,1),hojas2:tex(hojas2,1),cielo:tex(cielo,1),lamina:{tex:tex(lam,1),tabla:lamT},veh:vj,bin:vb,gente:gl}
+ return {mas:[0,1,2].map(mk),est:tex(ex[3],1),tablas:tex(ex[4],1),afiches:tex(ex[5],1),medias:ex[6],losa:tex(ex[7],0,1),corona:tex(ex[8],1),merch:tex(ex[9],1),grafm:tex(ex[10],1),grafp:tex(ex[11],1),muros,asfalto:tex(asf,1,1),asfaltoN:tex(asfN,0,1),anden:tex(and,1,1),andenN:tex(andN,0,1),pasto:tex(pasto,1,1),hojas:tex(hojas,1),hojas2:tex(hojas2,1),cielo:tex(cielo,1),lamina:{tex:tex(lam,1),tabla:lamT},veh:vj,bin:vb,gente:gl}
 }
 
 export class Flota{
