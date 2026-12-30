@@ -3,6 +3,7 @@
 import {T,Malla,C,K,ESC,azar} from './mundo.js'
 import {Hueco,contorno,dentro} from './bowl.js'
 import {matPista} from './pista.js'
+import {desnivel} from './concejo.js'
 const {PI,sin,cos,min,max,abs,hypot,sqrt,asin}=Math
 export const RQ=2.9,HQ=2.45,UQ=sqrt(RQ*RQ-(RQ-HQ)*(RQ-HQ))
 const suave=t=>t*t*(3-2*t)
@@ -12,7 +13,7 @@ export function parque(W,lista,cl,alta,NV={},R){
  const M=new Malla(9000),MD=new Malla(4000),O=new Malla(3000),P=new Malla(2000),obj=[],bordes=[],taxis=[],huecos=[],brechas=[]
  const madera=C('#d8a86c'),con=C('#e4e0d8'),met=C('#aeb4b8'),neg=C('#1b1d20'),rojo=C('#e3262e'),ama=C('#ffd000'),bl=C('#f4f1ea')
  // ---------- Avenida: calzadas, separador y andenes ----------
- if(PK)placa();else{const asf=new Malla(),sep=new Malla(),and=new Malla(),raya=C('#efeadc'),Z=430
+ if(PK){if(!NV.plaza)placa()}else{const asf=new Malla(),sep=new Malla(),and=new Malla(),raya=C('#efeadc'),Z=430
  if(CV){asf.plano([[-6.5,-Z],[6.5,-Z],[6.5,Z],[-6.5,Z]],.012,C('#c3c1be'),3.4);for(const x of [-.14,.14])P.plano([[x-.05,-Z],[x+.05,-Z],[x+.05,Z],[x-.05,Z]],.024,C('#e8b41c'),3);for(const x of [-4.4,4.4])for(let z=-Z;z<Z;z+=9)P.plano([[x-.06,z],[x+.06,z],[x+.06,z+3],[x-.06,z+3]],.024,raya,3)}
  for(const s of [-1,1]){asf.plano([[s*6.5,-Z],[s*13.5,-Z],[s*13.5,Z],[s*6.5,Z]],.012,C('#c3c1be'),3.4);and.plano([[s*13.5,-Z],[s*20.5,-Z],[s*20.5,Z],[s*13.5,Z]],.15,C('#efe9df'),2.6)
   const b=s*13.5;and.cuad(s>0?[[b,0,-Z],[b,0,Z],[b,.15,Z],[b,.15,-Z]]:[[b,0,Z],[b,0,-Z],[b,.15,-Z],[b,.15,Z]],[-s,0,0],[0,0,330,0,330,.06,0,.06],C('#cfcbc2'))
@@ -34,7 +35,7 @@ export function parque(W,lista,cl,alta,NV={},R){
    for(const k of [-1,1]){caja(MD,k*m/2,H+.012,0,.07,.03,w,met);caja(MD,k*(L-.12),.02,0,.24,.02,w,met)}if(o.riel){tubo(-m/2-r*.5,H+.42,m/2+r*.5,H+.42,0,.04,rojo);for(const u of [-m/2,m/2])tubo(u,H,u+.01,H+.42,0,.03,neg);borde(-m/2-r*.5,0,H+.42,m/2+r*.5,0,H+.42,'riel')}
    const G=['bq0','bq1','bq2'][(x*7+z|0)%3<0?0:abs(x*7+z|0)%3];for(const k of [-1,1]){const a=V(-1.1,.02,k*(w/2+.01)),b=V(1.1,.02,k*(w/2+.01)),A=V(-1.1,H*.96,k*(w/2+.01)),B=V(1.1,H*.96,k*(w/2+.01));O.cuad(k>0?[a,b,B,A]:[b,a,A,B],n3(0,0,k),W.uvL(G),C('#fff'))}}
   if(t==='riel'){const L=o.l||8,H=o.h||.48;tubo(-L/2,H,L/2,H,0,.04,o.c?C(o.c):ama);for(let k=0;k<=3;k++){const u=-L/2+.4+(L-.8)*k/3;tubo(u,0,u+.01,H,0,.03,neg);caja(MD,u,.02,0,.3,.03,.3,neg)}borde(-L/2,0,H,L/2,0,H,'riel')}
-  if(t==='muro'){const L=o.l||6.5,H=o.h||.45;w=.75;q.h=()=>H;q.lu=L/2;q.lv=w/2;q.bajo=1;caja(M,0,H/2,0,L,H,w,con,K.concreto);for(const k of [-1,1]){caja(MD,0,H,k*w/2,L,.05,.05,met);borde(-L/2,k*w/2,H+.02,L/2,k*w/2,H+.02,'borde')}caja(M,0,H*.5,0,L-.6,H*.5,w+.02,C(o.c||'#0fa3a3'),K.baldosa)}
+  if(t==='muro'&&o.p){const L=o.l,H=o.h||.45;w=o.w||.62;q.h=()=>H;q.lu=L/2;q.lv=w/2;q.bajo=1;caja(M,0,H/2,0,L,H,w,C(o.c||'#d6cbb4'),K.concreto);caja(M,0,H-.03,0,L+.05,.06,w+.05,C('#e6dcc6'),K.concreto);for(const k of [-1,1]){borde(-L/2,k*w/2,H+.02,L/2,k*w/2,H+.02,'borde');if(w>2)borde(k*L/2,-w/2,H+.02,k*L/2,w/2,H+.02,'borde')}}else if(t==='muro'){const L=o.l||6.5,H=o.h||.45;w=.75;q.h=()=>H;q.lu=L/2;q.lv=w/2;q.bajo=1;caja(M,0,H/2,0,L,H,w,con,K.concreto);for(const k of [-1,1]){caja(MD,0,H,k*w/2,L,.05,.05,met);borde(-L/2,k*w/2,H+.02,L/2,k*w/2,H+.02,'borde')}caja(M,0,H*.5,0,L-.6,H*.5,w+.02,C(o.c||'#0fa3a3'),K.baldosa)}
   if(t==='banco'){const L=3.2,H=.46;q.h=()=>H;q.lu=L/2;q.lv=.3;q.bajo=1;for(let k=-1;k<=1;k++)caja(MD,0,H-.03,k*.19,L,.06,.16,C('#a86f3c'));for(const u of [-1.2,1.2])caja(M,u,H/2-.04,0,.25,H-.08,.5,con,K.concreto);borde(-L/2,-.27,H+.02,L/2,-.27,H+.02,'banco');borde(-L/2,.27,H+.02,L/2,.27,H+.02,'banco')}
   if(t==='manual'){const L=5.5,H=.2;w=2.6;q.h=()=>H;q.lu=L/2;q.lv=w/2;q.bajo=1;caja(M,0,H/2,0,L,H,w,con,K.concreto);for(const k of [-1,1])caja(MD,k*L/2,H,0,.05,.05,w,met);caja(MD,0,H+.004,0,L-.6,.01,w-.6,C(o.c||'#ff6b35'))}
   if(t==='cuarto'){w=o.w||9;const Hc=o.H||HQ,Rc=o.H?o.H*1.18:RQ,Uc=sqrt(Rc*Rc-(Rc-Hc)*(Rc-Hc));q.U=Uc;q.R=Rc;q.lab=Hc;if(PK)bordes.push({a:V(Uc/2,Hc+.06,-w/2),b:V(Uc/2,Hc+.06,w/2),nom:'tubo',cop:1,q});const n=16,f=u=>{const a=u+Uc/2;return a<=0?0:a>=Uc?Hc:Rc-sqrt(Rc*Rc-a*a)};q.h=f;q.lu=Uc/2+1.6;q.lv=w/2;q.cuarto=1;const pr=[];for(let i=0;i<=n;i++){const th=asin(Uc/Rc)*i/n;pr.push([Rc*sin(th)-Uc/2,Rc-Rc*cos(th)])}pr.push([Uc/2+1.6,Hc]);perfil(pr,w,o.c?C(o.c):PK?C(NV.tubo||'#e2ddd2'):madera,PK?K.concreto:K.liso)
@@ -85,9 +86,10 @@ export function parque(W,lista,cl,alta,NV={},R){
    M.plano(an,.015-h.H,col[0].clone().multiplyScalar(.93),7.3,K.concreto)
    const seg=[];b.forEach((p,i)=>{const q=b[(i+1)%n],l=hypot(q[0]-p[0],q[1]-p[1]);{const G0=g0[i],G1=g0[(i+1)%n],pf=[[-.34,.02],[-.32,.055],[-.06,.075],[.03,.06],[.065,.01],[.05,-.05],[.0,-.075]],cb=C(i%2?'#e9e5da':'#e2ddd1');for(let e=1;e<pf.length;e++){const [a,y]=pf[e-1],[c,w]=pf[e],T1=hypot(c-a,w-y),nx=-(w-y)/T1,ny=(c-a)/T1,Q=(o,G,d,h2)=>[o[0]+G[0]*d,h2+.015,o[1]+G[1]*d];M.cuad([Q(p,G0,a,y),Q(q,G1,a,y),Q(q,G1,c,w),Q(p,G0,c,w)],[(G0[0]+G1[0])/2*nx,ny,(G0[1]+G1[1])/2*nx],[0,e*.1,l/ESC,e*.1,l/ESC,e*.1+.1,0,e*.1+.1],cb,K.concreto,i%2?1:.97)}}seg.push({a:[p[0],.08,p[1]],b:[q[0],.08,q[1]],nom:'borde del bowl',cop:1,h})});seg.forEach((e,i)=>{e.sig=seg[(i+1)%n];e.ant=seg[(i+n-1)%n];bordes.push(e)})}
  }
+ if(NV.bajo){const b=NV.bajo,p=(u,v,y)=>[b.o[0]+b.d[0]*u+b.m[0]*v,y,b.o[1]+b.d[1]*u+b.m[1]*v],c=p((b.u0+b.u1)/2,b.w/2,0),fu=b.d,fv=[b.d[1],-b.d[0]];bordes.push({a:p(b.u0-.5,1.15,.56),b:p(b.u1+.5,1.15,.54-b.h),nom:'baranda'},{a:p(b.u0-.9,5.2,.45),b:p(b.u1+.6,5.2,.47-b.h),nom:'muro'});brechas.push({x:c[0],z:c[2],q:{fu,fv,s:-fu[0],c:-fu[1]},nom:'Las siete gradas',id:'gradas',libre:1,G:(b.u1-b.u0)/2-.2,w:b.w/2})}
  // ---------- Altura del suelo ----------
  const TAM=16,cel=new Map();for(const q of obj){if(!q.h)continue;const r=hypot(q.lu,q.lv)+.5;for(let i=Math.floor((q.x-r)/TAM);i<=Math.floor((q.x+r)/TAM);i++)for(let j=Math.floor((q.z-r)/TAM);j<=Math.floor((q.z+r)/TAM);j++){const k=i+','+j;if(!cel.has(k))cel.set(k,[]);cel.get(k).push(q)}}
  let ult=null
- const alto=(x,z)=>{const a=abs(x);let h=PK?.015:a>13.7?.15:a>13.3?.15*(a-13.3)/.4:.015;ult=null;for(const b of hu)if(b.cerca(x,z)){const d=b.d(x,z);if(d>0){h=.015+b.hondo(d);ult={hueco:b,x,z}}}const l=cel.get(Math.floor(x/TAM)+','+Math.floor(z/TAM));if(l)for(const q of l){const dx=x-q.x,dz=z-q.z,u=dx*q.fu[0]+dz*q.fu[1],v=dx*q.fv[0]+dz*q.fv[1];if(abs(u)<q.lu&&abs(v)<q.lv){const k=q.y0+(q.hz?q.hz(u,v):q.h(u));if(k>h&&(!q.hz||k>q.y0+.001)){h=k;ult=q}}}return h}
+ const alto=(x,z)=>{const a=abs(x);let h=NV.bajo?desnivel(NV,x,z):PK?.015:a>13.7?.15:a>13.3?.15*(a-13.3)/.4:.015;ult=null;for(const b of hu)if(b.cerca(x,z)){const d=b.d(x,z);if(d>0){h=.015+b.hondo(d);ult={hueco:b,x,z}}}const l=cel.get(Math.floor(x/TAM)+','+Math.floor(z/TAM));if(l)for(const q of l){const dx=x-q.x,dz=z-q.z,u=dx*q.fu[0]+dz*q.fu[1],v=dx*q.fv[0]+dz*q.fv[1];if(abs(u)<q.lu&&abs(v)<q.lv){const k=q.y0+(q.hz?q.hz(u,v):q.h(u));if(k>h&&(!q.hz||k>q.y0+.001)){h=k;ult=q}}}return h}
  return {alto,get ultima(){return ult?.hueco?ult.hueco.marco(ult.x,ult.z):ult},con0,hu,conos,bordes,brechas,taxis,obj}
 }

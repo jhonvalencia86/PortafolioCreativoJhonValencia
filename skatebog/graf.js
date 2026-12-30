@@ -14,5 +14,5 @@ export function graf(W0,NV,R,Pq,Si,cl,parque,pilas=[]){const G=W0.grupo,luz=cl.n
  const c=Si.cl;if(c)muro(c[0],c[1],c[2],c[3],c[4])
  // Piso: el sitio plano y despejado que quede más a la vista delante de la salida.
  const [x0,z0,yw]=NV.salida,f=[-sin(yw),-cos(yw)],l=[cos(yw),-sin(yw)];let b=null,m=1e9
- for(const W of [5,3.8,2.8]){for(let d=4;d<46;d+=1)for(let u=-16;u<=16;u+=1){const x=x0+f[0]*d+l[0]*u,z=z0+f[1]*d+l[1]*u,r=W*.62;let ok=true;for(let i=-3;i<=3&&ok;i++)for(let j=-3;j<=3&&ok;j++){const X=x+i*r/3,Z=z+j*r/3;if(!dentro(Pq.con0,X,Z)||Math.abs(Pq.alto(X,Z)-.015)>.004)ok=false}if(!ok||(NV.pinta||[]).some(p=>hypot(p[0]-x,p[1]-z)<r+p[2]))continue;const k=Math.abs(d-9)+Math.abs(u)*1.3;if(k<m){m=k;b=[x,z,W]}}if(b)break}
+ for(const W of [5,3.8,2.8]){for(let d=4;d<46;d+=1)for(let u=-16;u<=16;u+=1){const x=x0+f[0]*d+l[0]*u,z=z0+f[1]*d+l[1]*u,r=W*.62;let ok=true;for(let i=-3;i<=3&&ok;i++)for(let j=-3;j<=3&&ok;j++){const X=x+i*r/3,Z=z+j*r/3;if(!dentro(Pq.con0,X,Z)||Math.abs(Pq.alto(X,Z)-.015)>.004)ok=false}if(!ok||(NV.pinta||NV.evita||[]).some(p=>hypot(p[0]-x,p[1]-z)<r+p[2]))continue;const k=Math.abs(d-9)+Math.abs(u)*1.3;if(k<m){m=k;b=[x,z,W]}}if(b)break}
  if(b)piso(b[0],b[1],yw,b[2],.015);NV.graf=b}

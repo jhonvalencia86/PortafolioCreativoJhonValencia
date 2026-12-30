@@ -73,7 +73,7 @@ export function construir(D,E0,R,alta,cl){
  // ---------- Calles vecinas ----------
  const ma=matAsfalto(R.asfalto,R.asfaltoN,false),mp=matAsfalto(R.anden,R.andenN,true),mpi=matPinta()
  const base=new Malla(),calle=new Malla(9000),marca=new Malla(6000),and=new Malla(6000)
- {const q=D.playa?[[-700,-900],[700,-900],[700,-62],[-700,-62]]:[[-700,-900],[700,-900],[700,900],[-700,900]];if(D.playa)D.hueco=0;D.hueco?base.planoH(q,[D.hueco],-.03,C('#b9b3a8'),2.6):base.plano(q,-.03,C('#b9b3a8'),2.6)}
+ {const q=D.playa?[[-700,-900],[700,-900],[700,-62],[-700,-62]]:[[-700,-900],[700,-900],[700,900],[-700,900]];if(D.playa)D.hueco=0;D.hueco?base.planoH(q,[D.hueco,...(D.mas||[])],-.03,C('#b9b3a8'),2.6):base.plano(q,-.03,C('#b9b3a8'),2.6)}
  const asf=C('#b9b8b6'),raya=C('#e9e5d8'),am=C('#e3a92a')
  const franja=(M,a,b,o,w,y,c)=>{const L=hypot(b[0]-a[0],b[1]-a[1])||1,u=(b[0]-a[0])/L,v=(b[1]-a[1])/L,p=(q,s)=>[q[0]-v*s,q[1]+u*s];M.plano([p(a,o-w),p(b,o-w),p(b,o+w),p(a,o+w)],y,c,3.4)}
  for(const [x,z,X,Z,w,,uno] of D.vias){const a=[x,z],b=[X,Z],L=hypot(X-x,Z-z);if(L<.2)continue;franja(calle,a,b,0,w+2.2,.004,asf);for(const q of [a,b])calle.plano(Array.from({length:10},(_,i)=>[q[0]+(w+2)*cos(i*PI/5),q[1]+(w+2)*sin(i*PI/5)]),.004,asf,3.4);if(w>3)for(let s=2;s<L-3;s+=7)franja(marca,[x+(X-x)*s/L,z+(Z-z)*s/L],[x+(X-x)*(s+2.6)/L,z+(Z-z)*(s+2.6)/L],0,.07,.014,uno?raya:am)}
@@ -85,6 +85,7 @@ export function construir(D,E0,R,alta,cl){
  const cel=new Map(),cq=(x,z)=>{const k=floor(x/170)+','+floor(z/170);if(!cel.has(k))cel.set(k,{m:new Malla(9000),v:new Malla(3000),i:new Malla(2000),o:new Malla(2000),s:new Malla(800)});return cel.get(k)}
  const ladr=[[K.rosado,'#fff2ea'],[K.tolete,'#ffeede'],[K.rojo,'#ffe9e2'],[K.viejo,'#ffece2'],[K.tolete,'#f1d9c4'],[K.rosado,'#e8cfc2'],[K.tableta,'#fff0e8']]
  const pan=['#eee6d2','#d9c79c','#e0a95c','#8fb0a6','#d58f72','#c3ccc6','#e6cf83','#7f9dba','#c78f8a','#f1efe6','#a3b78a','#c98d35','#b9543c','#6f8f9b','#d8d3c8','#f1efe6']
+ const PSO=['#efe9dc','#e6dfd0','#d9cdb8','#f3f0e8','#e2d8c4','#cbc3b4','#efe9dc','#c9a187']
  const comercial=/^(Carrera (17|18|19|22|24[A-I]?|25)|Calle (15|16|17|18|19) Sur|Avenida)/,fuerte=/^(Carrera (18|19|24[A-I]?)|Calle (17|18) Sur|Avenida C)/
  const VAN=['u0','u1','u2','u3','u4'],VEN=['s0','s1','s2','s3'],VRE=['v0','v1','v2','v3'],PUE=['p0','p1','p2','p3','p4','p5','p6'],GAR=['g0','g1','g2','g3','g4','g5','g6','g7'],COR=['c0','c1','c2','c3']
  const uvL=(k,rep=1)=>{const [a,b,c,d]=lam[k];return [a,b,a+(c-a)*rep,b,a+(c-a)*rep,d,a,d]}
@@ -95,7 +96,7 @@ export function construir(D,E0,R,alta,cl){
  function edificio([pisos,nm,fr,r],id){
   const q=pares(r),n=q.length;let cx=0,cz=0;for(const p of q){cx+=p[0]/n;cz+=p[1]/n}
   const G=cq(cx,cz),nom=nm<0?'':nombres[nm];q.forEach((a,i)=>muro(a,q[(i+1)%n]));
-  const A=k=>azar(id*1.37+k*17.3),lad=A(1)<.44,[cp,tinta]=lad?elige(ladr,id+.5):[elige([K.liso,K.liso,K.grani,K.liso,K.grani,K.liso,K.cascado],id+.6),elige(pan,id+.5)],tono=C(tinta).multiplyScalar(.9+.16*A(2))
+  const A=k=>azar(id*1.37+k*17.3),lad=A(1)<(D.sobrio?.6:.44),[cp,tinta]=lad?elige(ladr,id+.5):[elige([K.liso,K.liso,K.grani,K.liso,K.grani,K.liso,K.cascado],id+.6),elige(D.sobrio?PSO:pan,id+.5)],tono=C(tinta).multiplyScalar(.9+.16*A(2))
   const claro=C(lad?'#e6dfd0':'#f0ece2'),lat=elige([[K.tolete,'#e9d6c8'],[K.concreto,'#efe9df'],[K.viejo,'#e2cbbf'],[K.cascado,'#ddd6c8'],[K.concreto,'#d8d2c8']],id+.9),latC=C(lat[1])
   const alto=2.7+A(3)*.35,p1=3.25,H=p1+(pisos-1)*alto,com=comercial.test(nom)&&A(4)<(fuerte.test(nom)?.93:.55),vol=pisos>1&&pisos<7&&A(5)<.55?.35+.35*A(6):0,frente=new Set(pisos>6?q.map((_,i)=>i):nm<0?[]:fr),torre=pisos>6,estilo=torre?0:floor(A(7)*4),pz=elige(estilo===0?VAN:estilo===1?VEN:VRE,id+.13),PZ=torre&&A(80)<.6,zoc=elige([K.baldosa,K.granito,K.laja,K.baldosa],id+.21),par=.45+A(8)*.6
   for(let i=0;i<n;i++){const a=q[i],b=q[(i+1)%n],L=hypot(b[0]-a[0],b[1]-a[1]);if(L<.08)continue
