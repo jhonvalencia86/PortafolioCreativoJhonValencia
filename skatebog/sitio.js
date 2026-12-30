@@ -21,6 +21,8 @@ const SEN={olaya:[[[-95,-18],[-52,-16],[-16,-36],[26,-48],[70,-66]],[[-52,-16],[
 const EDI={fontanar:[[-62,284,102,44,.22,11.5,'#e3e5e3'],[-140,284,42,42,.22,11.5,'#e3e5e3']],gilma:[[-60,-50,13,32,0,4.3,'#93a3ad']],milenio:[[-118,-30,14,40,0,9,'#cfc8bb']]}
 // Ni árboles ni postes dentro de las canchas.
 export const limpia=(NV,D)=>{D.arboles=D.arboles.filter(([x,z])=>!(CAN[NV.id]||[]).some(([,a,b,w,l,g])=>{const X=x-a,Z=z-b,s=sin(g),k=cos(g);return abs(X*k-Z*s)<w/2+1.5&&abs(X*s+Z*k)<l/2+1.5})&&!(NV.id==='arena'&&hypot(x+14,z-112)<62))}
+// Libre de canchas y senderos: ahí sí crece pasto.
+export const libre=(NV,x,z)=>!(CAN[NV.id]||[]).some(([,a,b,w,l,g])=>{const X=x-a,Z=z-b,s=sin(g),k=cos(g);return abs(X*k-Z*s)<w/2+.3&&abs(X*s+Z*k)<l/2+.3})&&!(SEN[NV.id]||[]).some(l=>l.some((q,i)=>{if(!i)return false;const p=l[i-1],dx=q[0]-p[0],dz=q[1]-p[1],t=max(0,min(1,((x-p[0])*dx+(z-p[1])*dz)/(dx*dx+dz*dz||1)));return hypot(x-p[0]-t*dx,z-p[1]-t*dz)<2.5}))
 const lienzo=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
 export function sitio(W,NV,D,R,cl,alta){
  const con=contorno(NV),G=W.grupo,M=new Malla(4000),P=new Malla(3000),O=new Malla(600),raya=C('#f2efe6')

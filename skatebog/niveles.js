@@ -13,7 +13,7 @@ const SC=[[-7,-30],[30,4],[-1,38],[-38,4]]
 // Gira todo un parque para dejarlo como está en el terreno.
 const gira=(N,a)=>{const r=p=>rota(p,a);N.contorno=N.contorno.map(r);for(const b of N.bowls||[])b.g=b.g.map(q=>q.length===3?[...r(q),q[2]]:[...r(q),...r([q[2],q[3]]),q[4]]);N.piezas=N.piezas.map(q=>[q[0],...r([q[1],q[2]]),(q[3]||0)+a,q[4]]);for(const k of ['letras','arepas'])if(N[k])N[k]=N[k].map(q=>{const p=r([q[0],q[2]]);return [p[0],q[1],p[1]]});for(const k of ['salida','foto','manga']){const q=N[k],p=r(q);N[k]=[p[0],p[1],(q[2]||0)+a]}N.luces=N.luces.map(r);if(N.pinta)N.pinta=N.pinta.map(q=>[...r(q),q[2],q[3]]);return N}
 const V1='#e9e4d8'
-const ocaso={grad:[[0,'#2f4a78'],[.38,'#5f7796'],[.66,'#b39c93'],[.84,'#eeae72'],[1,'#ffd191']],nubes:.8,cielo:'#ffffff',bruma:'#c9a58c',cerro:'#ffffff',led:'#ffd08a',niebla:'#dcae86',cerca:130,lejos:6400,hc:'#a9bfe4',hs:'#a8794e',hi:1.7,sc:'#ffb566',si:6.2,env:1.15,exp:1.0,sol:[-150,50,34]}
+const ocaso={aire:.00045,rev:1.75,grad:[[0,'#2f4a78'],[.38,'#5f7796'],[.66,'#b39c93'],[.84,'#eeae72'],[1,'#ffd191']],nubes:.8,cielo:'#ffffff',bruma:'#c9a58c',cerro:'#ffffff',led:'#ffd08a',niebla:'#dcae86',cerca:130,lejos:6400,hc:'#a9bfe4',hs:'#a8794e',hi:1.7,sc:'#ffb566',si:6.2,env:1.15,exp:1.0,sol:[-150,50,34]}
 export const NIVELES=[
 {id:'calera',tipo:'bajada',nombre:'Vía a La Calera y Circunvalar',corto:'Bajada La Calera',barrio:'Descenso · 3,8 km',clima:ocaso,saludo:'De La Calera a la Circunvalar. Agáchate, derrapa y no toques la baranda',letras:1,
  letrasS:[[420,2.4],[1130,-1.6],[1880,2.6],[2560,.4],[3330,-2]],record:205,
