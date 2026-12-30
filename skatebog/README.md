@@ -32,7 +32,7 @@ Luego abre http://localhost:8000. Hace falta internet, porque Three.js y las let
 
 ## Archivos principales
 
-- `skate.js`: juego, cámara, misiones, trucos y vestidor
+- `skate.js`: juego, cámara, misiones, trucos y pantalla de personajes
 - `skater.js`: animación del personaje
 - `traje.js`: personajes, ropa y accesorios
 - `niveles.js`, `parque.js`, `bowl.js`, `sitio.js`: escenarios
