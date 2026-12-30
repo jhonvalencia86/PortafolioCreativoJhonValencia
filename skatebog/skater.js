@@ -17,6 +17,20 @@ export function tabla(R,L){
  g.traverse(o=>{if(o.isMesh)o.castShadow=true});const f=new T.Group();f.add(g);g.position.y=-.09;f.position.y=.09;f.t=g;return f}
 
 const POSE={c:.2,yaw:-1.35,lx:0,lz:0,adel:.18,gira:.25,sube:0,hx:.03,hz:0,fx0:0,fy0:0,fz0:.21,fa0:-1.05,fx1:0,fy1:0,fz1:-.2,fa1:-1.45,fp1:0,fp0:0,fr0:0,fr1:0,ax0:-.22,ay0:-.32,az0:.4,ax1:-.05,ay1:-.3,az1:-.42,mira:0}
+// Grinds de patines. Pie 0 = izquierdo, 1 = derecho; el riel corre por z y se avanza hacia +z.
+// Pie de alma: paralelo al riel, apoyado en la placa de afuera. Pie de ranura: atravesado, con el riel entre las ruedas; fr dice hacia dónde se recuesta.
+const GRIND={
+ 10:{yaw:1.42,gira:-.5,fz0:-.21,fz1:.21,fa0:1.57,fa1:1.57,c:.66,adel:.40,ax0:.06,az0:-.60,ay0:.10,ax1:.02,az1:.60,ay1:.06},
+ 11:{c:.70,hz:-.13,fz0:.31,fz1:-.15,fr0:.55,fr1:.55,ay0:.16,ay1:.02},
+ 12:{yaw:-.95,gira:.30,c:.62,fx1:.05,fz1:-.24,fa1:0,fr1:.20,fz0:.22,fr0:-.18},
+ 13:{yaw:-.95,gira:.30,c:.74,hz:-.10,fx1:.05,fz1:-.20,fa1:0,fr1:.20,fz0:.30,fa0:-1.75,fr0:.80,ay0:.22},
+ 14:{yaw:-1.1,gira:.75,c:.66,hz:.06,fx0:-.05,fz0:.20,fa0:0,fr0:-.20,fz1:-.30,fa1:-1.57,fr1:-.42},
+ 15:{yaw:-1.1,gira:.75,c:.84,hz:-.02,fx0:-.05,fz0:.17,fa0:0,fr0:-.20,fz1:-.16,fa1:-1.8,fr1:1.0,ay0:.18,ay1:.14},
+ 16:{yaw:-1.1,gira:.75,c:.74,hz:-.06,fx0:-.05,fz0:.18,fa0:0,fr0:-.20,fz1:-.13,fa1:-1.57,fr1:.48},
+ 17:{yaw:-.7,gira:.45,c:.72,hz:.12,fx0:-.05,fz0:.12,fa0:0,fr0:-.20,fx1:.20,fy1:.34,fz1:-.22,fa1:-.5,fp1:.5,ax0:.50,ay0:.12,az0:.30,ax1:-.52,ay1:.20,az1:-.20},
+ 18:{yaw:.7,gira:-.45,c:.98,adel:.62,hz:.10,fx0:.05,fz0:.10,fa0:.1,fr0:.20,fx1:-.24,fy1:.22,fz1:.26,fa1:.2,fp1:-.3,ax1:-.26,ay1:-.62,az1:.34,ax0:.50,ay0:.30,az0:-.30},
+ 19:{yaw:1.1,gira:-.75,c:.78,adel:.46,hz:.05,fx1:.05,fz1:.20,fa1:0,fr1:-.20,fz0:-.29,fa0:1.57,fr0:.40,ax0:.06,az0:-.60,ay0:.22,ax1:.02,az1:.60,ay1:.12},
+ 20:{c:1.05,adel:.80,fz0:.27,fz1:-.27,sube:0,hx:.06,ax0:-.10,ay0:-.12,az0:.62,ax1:-.10,ay1:-.06,az1:-.62}}
 export class Skater{
  constructor(R,L){const gl=R.gente[L.quien];ponCorona(R.corona,R.merch);this.R=R;const o=this.o=clone(gl.scene);this.G=new T.Group();this.cuerpo=new T.Group();this.tabla=tabla(R,L);this.G.add(this.cuerpo,this.tabla);this.cuerpo.add(o);o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.material=m.material.clone();m.material.roughness=.74;viste(m.material,L,R.mas[L.quien],R.medias[GENTE[L.quien].f],R.est);this.mt=m.material;m.material.envMapIntensity=1.7}});const H=this.H={};o.traverse(b=>{if(b.isBone)H[b.name]=b});o.position.set(0,0,0);o.rotation.set(0,0,0);const p=o.parent;o.parent=null;o.updateMatrixWorld(true);this.rep={};this.wq={};this.wp={};for(const n in H){this.rep[n]=[H[n].position.clone(),H[n].quaternion.clone()];this.wq[n]=H[n].getWorldQuaternion(Q());this.wp[n]=H[n].getWorldPosition(V())}this.md=medidas(o,H);this.acc=[];o.parent=p;this.rol=!!GENTE[L.quien].rol;this.tabla.visible=!this.rol;this.ropa(L)
   this.alt=this.wp.Hips.y;this.tob=(this.wp.Foot_L.y+this.wp.Foot_R.y)/2;this.P={...POSE};this.v={};this.la=0;this.res=0;this.rv=0;this.t=0;this.lado=1}
@@ -67,7 +81,8 @@ export class Skater{
     if(e.eje==='y'){l('c',.38);l('adel',.16);l('ax0',.07);l('ay0',-.17);l('az0',.27);l('ax1',-.05);l('ay1',-.25);l('az1',.25);l('fx0',.055);l('fx1',-.055);l('fz0',.04);l('fz1',-.04);l('gira',.32)}
     else{l('c',1.04);l('adel',.92);l('sube',.10);l('ax0',.17);l('ay0',-.50);l('az0',.10);l('ax1',-.17);l('ay1',-.50);l('az1',.10);l('fx0',.075);l('fx1',-.075);l('fz0',.05);l('fz1',.03);if(e.eje==='z')l('gira',.4)}}
    if(e.grab){const w=.5+.5*s3;P.c=1;P.adel=.72;P.mano=e.grab;P.sube=.03;P.fx0=.08;P.fx1=-.08;P.fz0=.05;P.fz1=-.02;P.fp0=P.fp1=0;if(e.grab===2){P.ax1=-.56;P.ay1=.42+.08*w;P.az1=-.10;P.gira=-.25}else{P.ax0=.56;P.ay0=.42+.08*w;P.az0=-.10;P.gira=.25}if(e.grab===1){P.lx=-.14;P.fx1=-.12;P.fx0=.02}if(e.grab===3){P.fz0=.36;P.fz1=.36;P.fy0=P.fy1=.16;P.hz=-.12;P.gira=0;P.ax1=-.55;P.ay1=.40}if(e.grab===4){P.fz1=-.30;P.fy1=.12;P.fz0=.18;P.lz=-.1}}}
-  if(e.modo==='grind'){P.fr0=P.fr1=0;Object.assign(P,{c:.60+.035*s3,adel:.34,yaw:-1.42,gira:.52+.05*s2,fx0:0,fz0:.21,fa0:-1.57,fx1:0,fz1:-.21,fa1:-1.57,ax0:-.02,ay0:.04+.16*s2,az0:.60,ax1:-.06,ay1:.08-.16*s2,az1:-.60,lx:.055*s3,hx:.02-.02*s3});if(e.gt===1){P.fa1=-.12;P.fz1=-.23;P.c=.68}if(e.gt===2){P.c=.74;P.fy1=.26;P.fx1=.05;P.fz1=.02;P.hz=.09;P.fz0=.10}if(e.gt===3){P.c=.74;P.fy0=.24;P.fx0=-.06;P.fz0=.05;P.hz=-.09;P.fz1=-.08}}
+  if(e.modo==='grind'){Object.assign(P,{c:.60+.035*s3,adel:.34,yaw:-1.42,gira:.52+.05*s2,hx:.02-.02*s3,hz:0,lz:0,sube:0,fx0:0,fy0:0,fz0:.21,fa0:-1.57,fp0:0,fr0:0,fx1:0,fy1:0,fz1:-.21,fa1:-1.57,fp1:0,fr1:0,ax0:-.02,ay0:.04+.16*s2,az0:.60,ax1:-.06,ay1:.08-.16*s2,az1:-.60,lx:.055*s3});
+   const g=GRIND[e.gt];if(g)for(const k in g)P[k]=g[k]+(k==='ay0'?.10*s2:k==='ay1'?-.10*s2:k==='c'?.03*s3:0)}
   if(e.modo==='caida'){const q=t*13;P.fr0=P.fr1=0;P.c=.55;P.sube=.35;P.fz0=.3*sin(q);P.fz1=-.3*sin(q);P.fy0=.15*sin(q);P.fy1=.15*cos(q*1.1);P.ax0=.5;P.ax1=-.5;P.ay0=.35*sin(q*1.2);P.ay1=.35*cos(q);P.adel=.4*sin(q*.6)}
   return P}
  objetivo(e){const P={...POSE},t=this.t,s=sin(t*2.1),s2=sin(t*3.3+1)
