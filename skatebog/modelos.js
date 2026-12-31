@@ -37,7 +37,7 @@ export class Flota{
  // v: {k,x,z,a,y,rol,giro,color}
  pinta(lista,cx,cz,fx,fz){for(const k in this.m){this.m[k].i=0;this.m[k].j=0}
   const cer=this.alta?60:34,lej=this.alta?260:170;for(const v of lista){const r=this.m[v.k];if(!r||v.oculto)continue;const dx=v.x-cx,dz=v.z-cz,d=hypot(dx,dz);if(d>lej||(d>14&&dx*fx+dz*fz<-6))continue
-   const O=this.O;O.position.set(v.x,v.y||0,v.z);O.rotation.set(0,v.a,v.rol||0);O.updateMatrix()
+   const O=this.O;O.position.set(v.x,v.y||0,v.z);O.rotation.set(v.rol||0,v.a,0);O.updateMatrix()
    if((d<cer||v.yo)&&r.i<r.nc){const i=r.i++;for(const o of r.c){o.setMatrixAt(i,O.matrix);if(o.q==='chapa')o.setColorAt(i,v.color);if(o.gi)o.gi.setXYZ(i,(v.giro||0)%6.2832,r.I.ejes[1],r.I.ejes[3])}}
    else if(r.j<r.n){const j=r.j++;for(const o of r.l){o.setMatrixAt(j,O.matrix);if(o.q==='chapa')o.setColorAt(j,v.color)}}}
   for(const k in this.m){const r=this.m[k];for(const o of r.c){o.count=r.i;if(o.gi)o.gi.needsUpdate=true;o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true}for(const o of r.l){o.count=r.j;o.visible=r.j>0;o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true}}}
