@@ -2,13 +2,13 @@
 import {T,C} from './mundo.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
 import {resorte,Trapo} from './cuerpo.js'
-import {viste,pinta,medidas,accesorios,patines,GENTE,OPC,ponCorona} from './traje.js'
+import {viste,pinta,medidas,accesorios,patines,GENTE,OPC,ponMerch} from './traje.js'
 const {PI,sin,cos,min,max,abs,hypot,sqrt}=Math,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion(),EX=V(1,0,0),EY=V(0,1,0),EZ=V(0,0,1)
 export const CUBIERTA=.128
 
 export function tabla(R,L){
  const g=new T.Group(),n=26,LG=.41,W=.107,pt=[],arr=t=>{const z=t*LG,a=abs(t);const y=.108+(a>.62?(a-.62)**1.35*.36:0);const w=a>.68?W*sqrt(max(0,1-((a-.68)/.32)**2.3)):W;return [z,y,w]}
- const tx=R.tablas.clone();tx.repeat.set(1/16,1);tx.offset.set(L.tabla/16,0);tx.needsUpdate=true
+ const tx=R.tablas.clone();tx.repeat.set(1/17,1);tx.offset.set(L.tabla/17,0);tx.needsUpdate=true
  const cara=(s,dy,inv)=>{const p=[],u=[],ix=[];for(let i=0;i<=n;i++){const [z,y,w]=arr(-1+2*i/n);for(let j=0;j<=4;j++){const v=-1+j/2;p.push(v*w*s,y+dy+v*v*.008,z);u.push((v+1)/2,i/n)}}for(let i=0;i<n;i++)for(let j=0;j<4;j++){const a=i*5+j;ix.push(...(inv?[a,a+1,a+5,a+1,a+6,a+5]:[a,a+5,a+1,a+1,a+5,a+6]))}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('uv',new T.Float32BufferAttribute(u,2));G.setIndex(ix);G.computeVertexNormals();return G}
  const lija=new T.Mesh(cara(1,.014,false),new T.MeshStandardMaterial({color:OPC.col[L.lija],roughness:.96})),aba=new T.Mesh(cara(1,0,true),new T.MeshStandardMaterial({map:tx,roughness:.35}))
  const cp=[],ci=[];for(let i=0;i<=n;i++){const [z,y,w]=arr(-1+2*i/n);cp.push(-w,y+.008,z,-w,y+.022,z,w,y+.008,z,w,y+.022,z)}for(let i=0;i<n;i++){const a=i*4;ci.push(a,a+4,a+1,a+1,a+4,a+5,a+2,a+3,a+6,a+3,a+7,a+6)}const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cp,3));cg.setIndex(ci);cg.computeVertexNormals();const can=new T.Mesh(cg,new T.MeshStandardMaterial({color:'#c98f55',roughness:.6,side:T.DoubleSide}))
@@ -42,7 +42,7 @@ const GRIND={
  19:{yaw:1.30,gira:-.20,c:.92,adel:-.38,hx:-.02,fx1:.05,fz1:.16,fa1:.55,fr1:-.62,fz0:-.18,fa0:2.05,fr0:.10,ax1:.24,ay1:-.40,az1:.30,ax0:.30,ay0:-.12,az0:-.38},
  20:{yaw:-1.35,gira:.20,c:.98,adel:-.52,hx:.02,fz0:.39,fz1:-.39,fa0:-1.0,fa1:-2.1,fr0:-.34,fr1:.34,ax0:-.18,ay0:.16,az0:.52,ax1:-.18,ay1:.24,az1:-.50}}
 export class Skater{
- constructor(R,L){const gl=R.gente[L.quien];ponCorona(R.corona,R.merch);this.R=R;const o=this.o=clone(gl.scene);this.G=new T.Group();this.cuerpo=new T.Group();this.tabla=tabla(R,L);this.G.add(this.cuerpo,this.tabla);this.cuerpo.add(o);o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.material=m.material.clone();m.material.roughness=.74;viste(m.material,L,R.mas[L.quien],R.medias[GENTE[L.quien].f],R.est);this.mt=m.material;m.material.envMapIntensity=1.7}});const H=this.H={};o.traverse(b=>{if(b.isBone)H[b.name]=b});o.position.set(0,0,0);o.rotation.set(0,0,0);const p=o.parent;o.parent=null;o.updateMatrixWorld(true);this.rep={};this.wq={};this.wp={};for(const n in H){this.rep[n]=[H[n].position.clone(),H[n].quaternion.clone()];this.wq[n]=H[n].getWorldQuaternion(Q());this.wp[n]=H[n].getWorldPosition(V())}this.md=medidas(o,H);this.acc=[];o.parent=p;this.rol=!!GENTE[L.quien].rol;this.tabla.visible=!this.rol;this.ropa(L)
+ constructor(R,L){const gl=R.gente[L.quien];ponMerch(R.merch);this.R=R;const o=this.o=clone(gl.scene);this.G=new T.Group();this.cuerpo=new T.Group();this.tabla=tabla(R,L);this.G.add(this.cuerpo,this.tabla);this.cuerpo.add(o);o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.material=m.material.clone();m.material.roughness=.74;viste(m.material,L,R.mas[L.quien],R.medias[GENTE[L.quien].f],R.est);this.mt=m.material;m.material.envMapIntensity=1.7}});const H=this.H={};o.traverse(b=>{if(b.isBone)H[b.name]=b});o.position.set(0,0,0);o.rotation.set(0,0,0);const p=o.parent;o.parent=null;o.updateMatrixWorld(true);this.rep={};this.wq={};this.wp={};for(const n in H){this.rep[n]=[H[n].position.clone(),H[n].quaternion.clone()];this.wq[n]=H[n].getWorldQuaternion(Q());this.wp[n]=H[n].getWorldPosition(V())}this.md=medidas(o,H);this.acc=[];o.parent=p;this.rol=!!GENTE[L.quien].rol;this.tabla.visible=!this.rol;this.ropa(L)
   this.alt=this.wp.Hips.y;this.tob=(this.wp.Foot_L.y+this.wp.Foot_R.y)/2;this.P={...POSE};this.v={};this.la=0;this.res=0;this.rv=0;this.t=0;this.lado=1}
  // Guarda la postura actual para fundirla con la del juego.
  funde(T=.4){this.fu={t:0,T,q:{},p:this.H.Hips.position.clone()};for(const n in this.H)this.fu.q[n]=this.H[n].quaternion.clone();this.pa=null}

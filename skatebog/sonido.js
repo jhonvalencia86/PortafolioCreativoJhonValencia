@@ -25,6 +25,8 @@ export class Audio{
  golpe(){if(!this.c)return;const t=this.c.currentTime;for(let i=0;i<4;i++)this.ruido(t+i*.11,.13,700,.5-i*.1,this.m,'lowpass')}
  truco(n){if(this.c)this.nota(520*2**(Math.min(12,n)/12),this.c.currentTime,.12,'triangle',.13)}
  cobra(g){if(!this.c)return;const t=this.c.currentTime;[523,659,784,g>4000?1047:784].forEach((f,i)=>this.nota(f,t+i*.06,.16,'triangle',.14))}
+ // Ladrido corto de perro pequeño.
+ ladra(n=2){if(!this.c)return;const c=this.c;for(let i=0;i<n;i++){const t=c.currentTime+i*.24,o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='square';for(const [q,k] of [[o,1],[o2,1.49]]){q.frequency.setValueAtTime(430*k,t);q.frequency.exponentialRampToValueAtTime(760*k,t+.035);q.frequency.exponentialRampToValueAtTime(330*k,t+.15);q.connect(f);q.start(t);q.stop(t+.17)}f.type='bandpass';f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(1700,t+.04);f.frequency.linearRampToValueAtTime(700,t+.15);f.Q.value=1.6;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.34,t+.018);g.gain.exponentialRampToValueAtTime(.001,t+.16);f.connect(g);g.connect(this.m);this.ruido(t,.09,1500,.16,this.m,'bandpass')}}
  toma(){if(!this.c)return;const t=this.c.currentTime;this.nota(880,t,.09,'square',.07);this.nota(1320,t+.07,.16,'square',.07)}
  logro(){if(!this.c)return;const t=this.c.currentTime;[392,523,659,784,1047].forEach((f,i)=>this.nota(f,t+i*.09,.32,'triangle',.16))}
  // Riff con quintas y distorsión.
