@@ -5,6 +5,8 @@ const {PI,sin,cos,hypot,floor,ceil,abs,min,max,atan2,round}=Math
 export const azar=s=>{const v=sin(s*127.1+11.7)*43758.5453;return v-floor(v)}
 const elige=(l,s)=>l[floor(azar(s)*l.length)]
 export const alias=n=>n==='Avenida Carrera 14'?'Avenida Caracas':n==='Avenida Calle 22 Sur'?'Avenida Primero de Mayo':n
+// Hojas y pasto sin brillo de plástico: a contraluz ya no se ven blancos.
+export const MATE='#include <lights_physical_fragment>\n material.specularColor*=.2;material.specularF90=.06;'
 export const C=h=>new T.Color(h)
 const pares=l=>{const r=[];for(let i=0;i<l.length;i+=2)r.push([l[i],l[i+1]]);return r}
 const area=q=>{let s=0;q.forEach((a,i)=>{const b=q[(i+1)%q.length];s+=a[0]*b[1]-b[0]*a[1]});return s/2}
@@ -154,7 +156,7 @@ export function construir(D,E0,R,alta,cl){
  const ar=D.arboles.map(t=>{const v=[t[0],0,t[1],max(3.8,t[2]*.68)];v.zz=v[2];return v}).filter(v=>abs(v[0])<640)
  rep(new T.CylinderGeometry(.09,.19,1,7).translate(0,.5,0),std({color:'#6b5a49',roughness:1}),ar,(d,v,i)=>{d.position.set(v[0],0,v[2]);d.scale.set(v[3]*.16+.3,v[3]*.62,v[3]*.16+.3);d.rotation.set((azar(i)-.5)*.1,i,(azar(i+9)-.5)*.1)})
  const copa=(n,s)=>{const p=[],no=[],u=[],ix=[];for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996+s,R=.35+.5*azar(i+s*7),c=[cos(a)*r*R,y*R*.85,sin(a)*r*R],t=azar(i*3+s)*6.28,e=azar(i*5+s)*2-1,w=.62+.25*azar(i*11+s),U=[cos(t),0,sin(t)],W=[-sin(t)*e*.6,Math.sqrt(1-.36*e*e),cos(t)*e*.6],b=p.length/3;for(const [x,z] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const q=[0,1,2].map(k=>c[k]+U[k]*x*w*.62+W[k]*z*w*.62);p.push(...q);const l=hypot(...q)||1;no.push(q[0]/l*.8,q[1]/l*.8+.35,q[2]/l*.8);u.push((x+1)/2,(z+1)/2)}ix.push(b,b+1,b+2,b,b+2,b+3)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(no,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);return g}
- const mh=t=>{const m=new T.MeshStandardMaterial({map:t,alphaTest:.42,side:T.DoubleSide,roughness:.75});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);')};return m}
+ const mh=t=>{const m=new T.MeshStandardMaterial({map:t,alphaTest:.42,side:T.DoubleSide,roughness:.75});m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);').replace('#include <lights_physical_fragment>',MATE)};return m}
  ;[R.hojas,R.hojas2].forEach((t,k)=>rep(copa(alta?64:34,k*3),mh(t),ar.filter((_,i)=>i%2===k),(d,v,i,c)=>{const r=1.15+v[3]*.2;d.position.set(v[0],v[3]*.74,v[2]);d.rotation.y=i*1.7;d.scale.set(r,v[3]*.36,r);c.set(elige(['#b9c79a','#93a877','#cdd6a4','#a5b885'],i))}))
  // ---------- Cerros con relieve ----------
  const cielo=new T.Group();escena.add(cielo)
