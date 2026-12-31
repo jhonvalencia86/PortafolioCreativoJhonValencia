@@ -330,7 +330,7 @@ for(const h of [$('opc'),$('cre'),$('ter')]){h.onclick=e=>{if(e.target===h||e.ta
 
 $('rp').onclick=()=>$('mia').click();$('mia').onchange=e=>{son.inicia();const n=son.mias(e.target.files);avisa(n?`${n} ${n===1?'canción cargada':'canciones cargadas'}`:'No encontré audio en ese archivo');e.target.value=''}
 addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat&&son.c)son.pasa(1)})
-function jugar(){son.nivel(NV.id);son.inicia();alinicio();S.v=2;S.pz0=S.p.z;q0=true;$('ini').hidden=true;$('hud').hidden=false;modo='juego';tren.z=300;tren.dir=-1;pintaM();const cl0=NV.id+guarda.L.quien;S.intro=visto===cl0?0:4.6;LL=null;pend=S.intro>0;visto=cl0;kq=true;if(chopin)chopin.G.visible=false;$('nom').hidden=true;$('hud').classList.toggle('cine',S.intro>0);avisa(NV.saludo,4.4)}
+function jugar(){$('jug').textContent=NOM[guarda.L.quien][0];son.nivel(NV.id);son.inicia();alinicio();S.v=2;S.pz0=S.p.z;q0=true;$('ini').hidden=true;$('hud').hidden=false;modo='juego';tren.z=300;tren.dir=-1;pintaM();const cl0=NV.id+guarda.L.quien;S.intro=visto===cl0?0:4.6;LL=null;pend=S.intro>0;visto=cl0;kq=true;if(chopin)chopin.G.visible=false;$('nom').hidden=true;$('hud').classList.toggle('cine',S.intro>0);avisa(NV.saludo,4.4)}
 let visto=null
 const corta=()=>{if(modo!=='juego'||S.intro<=0)return;if(LL)LL.fin=true;else if(S.intro>.1&&pend)S.intro=min(S.intro,2.72)};addEventListener('pointerdown',corta);addEventListener('keydown',corta)
 // Entrada: la cámara vuela junto al tren y baja hasta el skater.
