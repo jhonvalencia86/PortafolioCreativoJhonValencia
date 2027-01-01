@@ -1,4 +1,4 @@
-// Elige tu skater: el elegido en 3D sobre un cartel de papel claro, con borde de calcomanía, y el resto del parche recortado en trama.
+// Elige tu skater: el elegido en 3D sobre un cartel de papel claro y el resto del parche recortado en trama.
 import * as T from 'three'
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js'
 const {PI,sin,cos,min,max,abs,tan,exp}=Math,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),VS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}'
@@ -23,11 +23,11 @@ export class Elige{
     // El resto del parche.
     for(int i=0;i<5;i++){vec4 k=L[i];if(k.w<0.)continue;float al=Z.w*.70;vec2 g=vec2((p.x-k.x)/(al*${(AN/AL).toFixed(3)})+.5,1.-(k.y-p.y)/al);if(g.x>.005&&g.x<.995&&g.y>.002&&g.y<.998){vec2 v=vec2((g.x+k.w)/4.,1.-g.y);vec4 t=texture2D(el,v);vec4 o=texture2D(el,clamp(v-vec2(.022/4.,-.008),vec2(k.w/4.,0.),vec2((k.w+1.)/4.,1.)));r=mix(r,ne,smoothstep(.45,.55,o.a)*.16*k.z);float g0=dot(t.rgb,vec3(.33)),ti=trama(p,3.6*d,1.06-g0*1.35);vec3 f=mix(pa,vec3(.27,.265,.29),ti);r=mix(r,f,smoothstep(.4,.6,t.a)*k.z);}}
     c=mix(c,r,ce);c+=(hh(p)-.5)*.022;gl_FragColor=vec4(c,1.);}`,{W:U(new T.Vector2()),Z:U(new T.Vector4()),d:U(1),yaw:U(0),pie:U(0),lz:U(1),sa:U(0),co:U(new T.Color()),n:U(this.nt),el:U(tex),L:U(Array.from({length:5},()=>new T.Vector4(0,0,0,-1)))})
-  // El elegido, con borde de papel recortado y sombra corrida.
+  // El elegido, con sombra corrida.
   this.mP=m(`varying vec2 u;uniform sampler2D t;uniform vec2 px;uniform float d,op;float al(vec2 o){return texture2D(t,u+o*px).a;}
-   void main(){vec4 c=texture2D(t,u);float b=0.,s=0.;for(int i=0;i<20;i++){float a=float(i)*.31416;vec2 o=vec2(cos(a),sin(a));b=max(b,al(o*4.4*d));b=max(b,al(o*2.2*d));s=max(s,al(o*4.*d+vec2(-7.,5.)*d));}
-    b=smoothstep(.25,.75,b);vec3 k=c.a>0.?c.rgb/max(c.a,.001):vec3(0.);vec3 x=k*1.02;x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);x=mix(x*12.92,1.055*pow(max(x,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,x));float y=dot(x,vec3(.3,.6,.1));x=clamp(mix(vec3(y),x,1.12),0.,1.);
-    vec3 pa=vec3(1.);vec3 f=mix(pa*b,x,c.a);float a=max(b,c.a),sm=s*.30*(1.-a);gl_FragColor=vec4(f,a+sm)*op;}`,{t:U(this.rt.texture),px:U(new T.Vector2()),d:U(1),op:U(1)},true)}
+   void main(){vec4 c=texture2D(t,u);float s=0.;for(int i=0;i<20;i++){float a=float(i)*.31416;vec2 o=vec2(cos(a),sin(a));s=max(s,al(o*4.*d+vec2(-7.,5.)*d));}
+    vec3 k=c.a>0.?c.rgb/max(c.a,.001):vec3(0.);vec3 x=k*1.02;x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);x=mix(x*12.92,1.055*pow(max(x,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,x));float y=dot(x,vec3(.3,.6,.1));x=clamp(mix(vec3(y),x,1.12),0.,1.);
+    vec3 f=x*c.a;float a=c.a,sm=s*.30*(1.-a);gl_FragColor=vec4(f,a+sm)*op;}`,{t:U(this.rt.texture),px:U(new T.Vector2()),d:U(1),op:U(1)},true)}
  nombre(n,c){this.cf=new T.Color().setStyle(c,T.LinearSRGBColorSpace);const g=this.rot.getContext('2d'),w=1024,h=460;g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';let s=520;do g.font=`${s-=6}px Anton,Impact,sans-serif`;while(g.measureText(n).width>w*.98);g.save();g.translate(w/2,h/2);const a=g.measureText(n),al=a.actualBoundingBoxAscent+a.actualBoundingBoxDescent,k=min(1.25,h*.96/al);g.scale(1,k);g.fillText(n,0,(a.actualBoundingBoxAscent-a.actualBoundingBoxDescent)/2);g.restore();this.nt.needsUpdate=true}
  // z: recuadro del escenario en px CSS.
  entra(i,skr,z){this.skr=skr;this.S.add(skr.G);this.pos=this.i=i;this.z=z;this.yaw=0;this.vel=0;this.lib=1.2;this.ap=0;this.giro=0}
