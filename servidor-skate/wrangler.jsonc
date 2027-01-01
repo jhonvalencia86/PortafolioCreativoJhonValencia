@@ -1,0 +1,13 @@
+{
+  // Servidor en línea de Skate Bogotá Pro (Cloudflare Workers + Durable Objects, plan gratis).
+  "name": "skatebog",
+  "main": "index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [
+    { "name": "SALA", "class_name": "Sala" },
+    { "name": "PLAZA", "class_name": "Plaza" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala", "Plaza"] }]
+}
