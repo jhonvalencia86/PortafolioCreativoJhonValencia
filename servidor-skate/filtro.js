@@ -13,3 +13,20 @@ export function apodo(t) {
   if (P.some(m => q.includes(m)) || S.has(p) || S.has(q)) return null
   return l.split(/[^a-z]+/).some(w => S.has(w) || S.has(junta(w))) ? null : s
 }
+
+// Mensajes del chat: hasta 80 letras. Devuelve {x} si pasa, o {no:'dato'|'feo'|'vacio'}.
+const LIBRES = new Set(['chimba', 'moderador']), PC = P.filter(m => !LIBRES.has(m)), SC = new Set([...S].filter(w => !['admin', 'coca', 'hp'].includes(w)))
+const NUM = /\b(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/g
+export const cifras = s => s.replace(/\P{N}/gu, '').length + (s.toLowerCase().match(NUM) || []).length
+export function recado(t) {
+  if (typeof t !== 'string') return { no: 'vacio' }
+  const s = [...t.normalize('NFC').replace(/[\p{C}<>]/gu, ' ').replace(/\p{M}{2,}/gu, '').replace(/\s+/g, ' ').trim()].slice(0, 80).join('').trim()
+  if (!/[\p{L}\p{N}\p{Extended_Pictographic}?!]/u.test(s)) return { no: 'vacio' }
+  if (/https?:|www\.|@|\w\s*[.]\s*(com|co|net|org|io|gg|me|ly|app|link|tv|xyz)\b|wa\.me|\b(whats?app|wasap|telegram|snapchat|discord|onlyfans)\b/i.test(s) || cifras(s) > 5) return { no: 'dato' }
+  const ps = llano(s).split(/[^a-zñ]+/).filter(Boolean)
+  // Letras sueltas seguidas ("p u t a") se leen como una sola palabra.
+  let suelta = ''; const todas = []
+  for (const w of [...ps, '--']) { if (w.length === 1) suelta += w; else { if (suelta.length > 2) todas.push(suelta); suelta = ''; if (w !== '--') todas.push(w) } }
+  for (const w of todas) { const q = junta(w).replace(/(com|di|dis|re|im)puta/g, ''); if (PC.some(m => q.includes(m)) || SC.has(w) || SC.has(q)) return { no: 'feo' } }
+  return /\bh\W*p\b/i.test(s) ? { no: 'feo' } : { x: s }
+}

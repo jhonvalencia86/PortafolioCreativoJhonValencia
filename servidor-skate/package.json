@@ -1,5 +1,5 @@
 {
-  "name": "skatebog",
+  "name": "skatebog-chat",
   "private": true,
   "type": "module",
   "scripts": { "deploy": "wrangler deploy" },

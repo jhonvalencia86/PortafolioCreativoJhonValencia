@@ -4,7 +4,10 @@ import {Skater} from './skater.js'
 import {BASE,LOOKS,GENTE} from './traje.js'
 const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
 // Dirección del servidor en Cloudflare. Vacía: el botón En línea no aparece.
-export const SERVIDOR=local?(new URLSearchParams(location.search).get('srv')||''):/github\.io$/.test(location.hostname)?'https://skatebog.jhxnvale86.workers.dev':''
+export let SERVIDOR=local?(new URLSearchParams(location.search).get('srv')||''):/github\.io$/.test(location.hostname)?'https://skatebog.jhxnvale86.workers.dev':''
+// El servidor con chat escrito se usa apenas esté desplegado; mientras tanto sigue el anterior, solo con frases.
+const CHAT='https://skatebog-chat.jhxnvale86.workers.dev'
+export const elige=()=>local||!SERVIDOR?Promise.resolve():fetch(CHAT+'/gente',{signal:AbortSignal.timeout?.(4000)}).then(r=>{if(r.ok)SERVIDOR=CHAT}).catch(()=>{})
 export const FRASES=['¡Hola, parce!','¡Qué truco!','¡Uy, casi!','Sígueme','Espérame','¡Otra vez!','¿Competimos?','Vamos a la rampa','¡Qué parque tan bacano!','🤘','🔥','😂']
 const MODOS=['menu','suelo','aire','grind','caida','foto'],{min,max,abs,hypot,floor,exp}=Math,$=i=>document.getElementById(i),V=(x,y,z)=>new T.Vector3(x,y,z)
 const NUM=['v','curva','empuja','carga','aire','vy','flip','grab','gt','ao','nariz','tz','ty','sl','wy','tuck','sube','fx','mortal','oll'],SI=['manual','freno','fakie']
@@ -26,16 +29,20 @@ export class Linea{
   w.onclose=e=>{if(this.ws!==w)return;if(e.code===4003)return;if(e.code===4002){this.on=false;this.est='apodo';this.corta();this.cambia?.();this.mal?.();return}this.otra()}}
  otra(){for(const i of [...this.g.keys()])this.quita(i);this.est='sin';this.cambia?.();clearTimeout(this.re);this.re=setTimeout(()=>this.conecta(),min(30000,1500*2**this.int++))}
  llega(m){if(Array.isArray(m)){const q=this.g.get(m[0]);if(!q)return;const s=m.slice(1);if(s.length<17)return;const a=performance.now()/1000,d=a-s[0];q.d=q.d===undefined||abs(d-q.d)>2?d:min(d,q.d+.0006);if(q.b.length&&s[0]<=q.b.at(-1)[0]){if(q.b.at(-1)[0]-s[0]<2)return;q.b.length=0}q.b.push(s);if(q.b.length>14)q.b.shift();q.a=a;return}
-  if(m.t==='tu'){this.i=m.i;this.n=m.n;this.est='dentro';this.int=0;this.yoB.children[1].textContent=m.n;for(const x of m.g)this.pon(x);if(this.mando)this.avisa(m.g.length?`Hay ${m.g.length} ${m.g.length>1?'personas':'persona'} patinando aquí`:'Estás en línea. Invita a tu parche',3.6);this.cambia?.()}
+  if(m.t==='tu'){this.texto=!!m.c;this.i=m.i;this.n=m.n;this.est='dentro';this.int=0;this.yoB.children[1].textContent=m.n;for(const x of m.g)this.pon(x);if(this.mando)this.avisa(m.g.length?`Hay ${m.g.length} ${m.g.length>1?'personas':'persona'} patinando aquí`:'Estás en línea. Invita a tu parche',3.6);this.cambia?.()}
   else if(m.t==='llena'){if(++this.sala<6)this.conecta();else{this.sala=0;this.otra()}}
   else if(m.t==='entra'){this.pon(m);if(this.mando)this.avisa(m.n+' entró al parque',2.6);this.cambia?.()}
   else if(m.t==='sale'){const q=this.g.get(m.i);if(q){this.quita(m.i);if(this.mando)this.avisa(q.n+' se fue',2);this.cambia?.()}}
   else if(m.t==='f'){const q=this.g.get(m.i);if(q&&!this.mudo.has(q.n))this.globo(q.e,m.f)}
+  else if(m.t==='c'){const yo=m.i===this.i,q=this.g.get(m.i);if(typeof m.x==='string'&&(yo||q&&!this.mudo.has(q.n))){const x=m.x.slice(0,80);if(!yo)this.globo(q.e,x);this.dice?.(yo?this.n:q.n,x,yo)}}
+  else if(m.t==='no')this.avisa({feo:'Ese mensaje no se puede enviar',dato:'No se envió: sin teléfonos, enlaces ni usuarios',rapido:'Espera un segundo para escribir otra vez',repetido:'Ya enviaste ese mensaje',castigo:'Tu chat está en pausa por 10 minutos'}[m.r]||'No se envió',2.6)
   else if(m.t==='ropa'){const q=this.g.get(m.i);if(q){q.l=m.l;this.suelta(q)}}}
  pon(x){this.quita(x.i);this.g.set(x.i,{i:x.i,n:String(x.n).slice(0,16),l:x.l,b:[],a:0,k:null,e:this.letrero(String(x.n).slice(0,16))})}
  suelta(q){if(q.k){q.k.G.removeFromParent();this.libera?.(q.k.G);q.k=null}}
  quita(i){const q=this.g.get(i);if(!q)return;this.suelta(q);q.e.remove();clearTimeout(q.e.t);this.g.delete(i)}
- globo(d,f){const q=d.children[0];q.textContent=FRASES[f]||'';q.hidden=!FRASES[f];q.className=f>8?'emo':'';clearTimeout(d.t);d.t=setTimeout(()=>q.hidden=true,3800)}
+ globo(d,f){const q=d.children[0],x=typeof f==='string'?f:FRASES[f]||'';q.textContent=x;q.hidden=!x;q.className=f>8?'emo':typeof f==='string'?'lar':'';clearTimeout(d.t);d.t=setTimeout(()=>q.hidden=true,typeof f==='string'?3800+x.length*45:3800)}
+ escribe(x){if(this.est!=='dentro'||!this.texto||this.ws?.readyState!==1)return false;this.ws.send(JSON.stringify({t:'c',x}));return true}
+ reporta(n){for(const q of this.g.values())if(q.n===n&&this.ws?.readyState===1)this.ws.send(JSON.stringify({t:'rep',i:q.i}));this.mudo.add(n)}
  frase(f){const a=performance.now();if(this.est!=='dentro'||a-(this.uf||-9e9)<1300)return false;this.uf=a;this.ws?.readyState===1&&this.ws.send(JSON.stringify({t:'f',f}));this.globo(this.yoB,f);return true}
  viste(){if(this.est==='dentro'&&this.ws?.readyState===1)this.ws.send(JSON.stringify({t:'ropa',l:this.L()}))}
  // Manda mi postura: 10 por segundo si me muevo, una cada segundo y medio si estoy quieto.

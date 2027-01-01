@@ -1,7 +1,7 @@
 // Skate Bogotá Pro en línea. Sala: hasta 8 personas que se ven en vivo. Plaza: cuántos hay y quiénes han pasado.
-// Solo se guarda apodo, personaje y fecha. No hay correos, teléfonos ni texto libre.
+// Solo se guarda apodo, personaje y fecha. El chat se filtra, se reparte y no se guarda.
 import { DurableObject } from 'cloudflare:workers'
-import { apodo } from './filtro.js'
+import { apodo, recado, cifras } from './filtro.js'
 const CUPO = 8, SALAS = 6, FRASES = 12, NIVEL = /^[a-z0-9]{2,12}$/, ID = /^[a-z0-9]{16,40}$/
 const ORIGEN = /^(https:\/\/jhonvalencia86\.github\.io|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/
 const ent = (v, a, b, d = 0) => Number.isInteger(v) && v >= a && v <= b ? v : d
@@ -23,7 +23,7 @@ export default {
 }
 
 export class Sala extends DurableObject {
-  constructor(ctx, env) { super(ctx, env); this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); this.uso = new Map(); this.aviso = 0 }
+  constructor(ctx, env) { super(ctx, env); this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); this.uso = new Map(); this.charla = new Map(); this.votos = new Map(); this.castigo = new Map(); this.aviso = 0 }
   async fetch(q) {
     const par = new WebSocketPair(), s = par[1], nombre = new URL(q.url).pathname.slice(6)
     this.ctx.acceptWebSocket(s); s.serializeAttachment({ sala: nombre, t: Date.now() })
@@ -51,14 +51,35 @@ export class Sala extends DurableObject {
       const ya = new Set(), ids = new Set(); for (const x of g) { const e = x.deserializeAttachment(); ya.add(e.n.toLowerCase()); ids.add(e.i) }
       for (let k = 2, b = n; ya.has(n.toLowerCase()); k++) n = b.slice(0, 12) + ' ' + k
       let i = 1; while (ids.has(i)) i++
-      const e = { ...d, n, i, l: pinta(m.l), f: 0 }; w.serializeAttachment(e)
-      w.send(JSON.stringify({ t: 'tu', i, n, g: g.map(x => { const e = x.deserializeAttachment(); return { i: e.i, n: e.n, l: e.l } }) }))
+      const e = { ...d, n, i, l: pinta(m.l), f: 0, k: ID.test(m.id || '') ? m.id : 'x' + Date.now() + i }; w.serializeAttachment(e)
+      w.send(JSON.stringify({ t: 'tu', c: 1, i, n, g: g.map(x => { const e = x.deserializeAttachment(); return { i: e.i, n: e.n, l: e.l } }) }))
       this.todos({ t: 'entra', i, n, l: e.l }, w); this.avisa(d.sala, true)
       if (ID.test(m.id || '')) this.ctx.waitUntil(this.env.PLAZA.get(this.env.PLAZA.idFromName('bogota')).anota(m.id, n, e.l.quien).catch(() => { }))
     } else if (m.t === 'f' && d.n) { const a = Date.now(); if (a - (d.f || 0) < 1200) return; d.f = a; w.serializeAttachment(d); this.todos({ t: 'f', i: d.i, f: ent(m.f, 0, FRASES - 1) }, w) }
+    else if (m.t === 'c' && d.n) this.chat(w, d, m.x)
+    else if (m.t === 'rep' && d.n) this.reporta(w, d, m.i)
     else if (m.t === 'ropa' && d.n) { d.l = pinta(m.l); w.serializeAttachment(d); this.todos({ t: 'ropa', i: d.i, l: d.l }, w) }
   }
-  sale(w) { const d = w.deserializeAttachment(); this.uso.delete(w); if (d?.n) { w.serializeAttachment({ sala: d.sala, t: 0 }); this.todos({ t: 'sale', i: d.i }, w); this.avisa(d.sala, true) } }
+  // Chat: uno cada segundo y medio, máximo 8 en 30 s, sin repetir. Seis rechazos seguidos o dos reportes dejan sin chat 10 minutos.
+  chat(w, d, x) {
+    const a = Date.now(), no = r => { try { w.send(JSON.stringify({ t: 'no', r })) } catch { } }
+    if ((this.castigo.get(d.k) || 0) > a) return no('castigo')
+    const h = this.charla.get(d.k) || { v: [], n: [], m: 0, u: '' }; this.charla.set(d.k, h); h.v = h.v.filter(t => a - t < 30000); h.n = h.n.filter(q => a - q[0] < 60000)
+    if (h.v.length >= 8 || a - (h.v.at(-1) || 0) < 1400) return no('rapido')
+    const r = recado(x); if (r.no === 'vacio') return
+    // Un teléfono partido en varios mensajes también se frena.
+    const c = r.x ? cifras(r.x) : 0; if (r.x && c && h.n.reduce((s, q) => s + q[1], c) > 7) r.no = 'dato'
+    if (r.no) { h.v.push(a); if (++h.m >= 6) { h.m = 0; this.castigo.set(d.k, a + 6e5) } return no(r.no) }
+    if (r.x.toLowerCase() === h.u) return no('repetido')
+    h.u = r.x.toLowerCase(); h.v.push(a); if (c) h.n.push([a, c]); h.m = Math.max(0, h.m - .5)
+    this.todos({ t: 'c', i: d.i, x: r.x })
+  }
+  reporta(w, d, i) {
+    const q = this.dentro().map(x => x.deserializeAttachment()).find(e => e.i === i); if (!q || q.k === d.k) return
+    const v = this.votos.get(q.k) || new Set(); v.add(d.k); this.votos.set(q.k, v)
+    if (v.size >= 2) { this.castigo.set(q.k, Date.now() + 6e5); this.votos.delete(q.k) }
+  }
+  sale(w) { const d = w.deserializeAttachment(); this.uso.delete(w); if (!this.dentro().length) { this.charla.clear(); this.votos.clear() } if (d?.n) { w.serializeAttachment({ sala: d.sala, t: 0 }); this.todos({ t: 'sale', i: d.i }, w); this.avisa(d.sala, true) } }
   async webSocketClose(w, c) { this.sale(w); try { w.close(c > 999 && c < 5000 && c !== 1005 && c !== 1006 ? c : 1000) } catch { } }
   async webSocketError(w) { this.sale(w) }
 }

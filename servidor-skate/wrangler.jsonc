@@ -1,6 +1,6 @@
 {
   // Servidor en línea de Skate Bogotá Pro (Cloudflare Workers + Durable Objects, plan gratis).
-  "name": "skatebog",
+  "name": "skatebog-chat",
   "main": "index.js",
   "compatibility_date": "2026-09-01",
   "workers_dev": true,
