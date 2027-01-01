@@ -26,6 +26,8 @@ if(guarda.v!==2){guarda.v=2;guarda.L=null;guarda.Ls=[]}guarda.L={...BASE,...LOOK
 if(!guarda.leo2){guarda.leo2=1;guarda.Ls??=[];const v=q=>q&&q.mang==='romp'&&q.topT==='liso'&&q.topC===12&&q.cue==='bando';if(v(guarda.Ls[2]))guarda.Ls[2]=null;if(guarda.L.quien===2&&v(guarda.L))guarda.L={...BASE,...LOOKS[2]}}
 // Estampados que ya no existen.
 for(const q of [guarda.L,...(guarda.Ls||[])])if(q&&(q.est==='11'||q.est==='17'))q.est='0'
+// FERRU estrena ropa: quien tenía la de antes sin cambiar pasa a la nueva.
+for(const q of [guarda.L,...(guarda.Ls||[])])if(q&&q.quien===1&&q.est==='10'&&q.topT==='liso'&&q.topC===1){q.topT='original';q.est='0'}
 // Atributos de quien patina: 80 es el punto medio.
 const QN=()=>GENTE[guarda.L.quien],at=k=>(QN().s[k]-80)/100;
 
