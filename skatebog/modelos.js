@@ -8,7 +8,7 @@ const lin=Float32Array.from({length:256},(_,i)=>{const c=i/255;return c<=.04045?
 const tex=(im,srgb,rep)=>{const t=new T.Texture(im);t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.needsUpdate=true;return t}
 
 export async function cargar(alta,avance){
- let listo=0;const personas=alta?['jhxn','ferru','leo','boo','hombre04','hombre12','mujer08','mujer11','mujer07','mujer05','hombre05']:['jhxn','ferru','leo','boo','hombre04','hombre12','mujer08','mujer11','mujer07'],total=28+personas.length,ya=x=>{avance(++listo/total);return x}
+ let listo=0;const personas=alta?['jhxn','ferru','leo','boo','hombre04','hombre12','mujer08','mujer11','mujer07','mujer05','hombre05','hombre20']:['jhxn','ferru','leo','boo','hombre04','hombre12','mujer08','mujer11','mujer07','hombre20'],total=28+personas.length,ya=x=>{avance(++listo/total);return x}
  const pide=async(u,k)=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r[k]()}
  // Las mallas viajan comprimidas y en base64 dentro de un JSON.
  const bytes=async u=>{const [t]=await pide(u,'json'),s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}

@@ -1,7 +1,7 @@
 // Plazoleta del Concejo de Bogotá a escala real: contorno de la ortoimagen, losas de piedra, gradas, estatuas, escudo, palmas y edificios.
 import {T,Malla,C,K,ESC,azar,RUIDO,matMuro} from './mundo.js'
 import {Skater} from './skater.js'
-import {CHARCO,charcos} from './motor.js'
+import {CHARCO,AGUA} from './motor.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
 const {PI,sin,cos,min,max,abs,hypot,atan2,floor,round}=Math,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion()
 export const HUECOS=[[[-40.3,11.5],[-38,11.9],[-37,10.7],[-37.7,8.5],[-49.4,.9],[-53.2,3.1]],[[-7.6,-20.9],[-6,-22.5],[-6.6,-24.3],[-14.5,-31.3],[-17.2,-28.9],[-9.6,-21.6]]]
@@ -10,7 +10,7 @@ export const desnivel=(N,x,z)=>{const b=N.bajo,u=(x-b.o[0])*b.d[0]+(z-b.o[1])*b.
 const lienzo=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t}
 const VP=s=>{s.vertexShader='varying vec3 vPm;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vPm=(modelMatrix*vec4(position,1.)).xyz;')}
 // Losas de piedra trabadas, alineadas con la fachada, con vetas ocres.
-const matLosa=agua=>{const m=new T.MeshStandardMaterial({color:'#fff',roughness:.72});m.onBeforeCompile=s=>{VP(s);s.uniforms.ch={value:charcos(agua)};s.fragmentShader=RUIDO+CHARCO+s.fragmentShader.replace('#include <color_fragment>',`
+const matLosa=()=>{const m=new T.MeshStandardMaterial({color:'#fff',roughness:.72});m.onBeforeCompile=s=>{VP(s);s.uniforms.ch=AGUA;s.fragmentShader=RUIDO+CHARCO+s.fragmentShader.replace('#include <color_fragment>',`
   vec2 q=vec2(vPm.x*.7606+vPm.z*.6492,-vPm.x*.6492+vPm.z*.7606);float fi=floor(q.y/.62);vec2 c=vec2(floor((q.x+az(vec2(fi,3.))*1.24)/1.24),fi);
   vec2 f=vec2(fract((q.x+az(vec2(fi,3.))*1.24)/1.24)*1.24,fract(q.y/.62)*.62);float ds=length(vViewPosition),bo=min(min(f.x,1.24-f.x),min(f.y,.62-f.y));
   float id=az(c+7.),ve=fbm(q*vec2(1.6,2.6)+id*37.),gn=rui(vPm.xz*46.);vec3 gris=mix(vec3(.335,.31,.265),vec3(.45,.415,.35),id),oc=vec3(.56,.36,.19);
@@ -32,7 +32,7 @@ export function concejo(W,NV,D,R,cl,alta){
  const mal=(m,mat,tres,s=true)=>{if(!m.k)return;const o=new T.Mesh(m.geo(tres),mat);o.castShadow=s;o.receiveShadow=true;G.add(o);return o},Z=(u,v)=>[b.o[0]+b.d[0]*u+b.m[0]*v,b.o[1]+b.d[1]*u+b.m[1]*v],y1=.015-b.h
  // ---------- Pisos ----------
  const zona=[Z(b.u0,-.0),Z(b.u1+9.2,0),Z(b.u1+9.2,b.w),Z(b.u0,b.w)],pl=[];{const n=con.length;for(const p of con){const u=(p[0]-b.o[0])*b.d[0]+(p[1]-b.o[1])*b.d[1],w=(p[0]-b.o[0])*b.m[0]+(p[1]-b.o[1])*b.m[1];if(w>-.3&&w<b.w+.3&&u>10)pl.push(Z(b.u0,w));else pl.push(p)}}
- {const L=new Malla(200);L.plano(pl,.015,C('#fff'),3);mal(L,matLosa(NV.charcos),true,false)}
+ {const L=new Malla(200);L.plano(pl,.015,C('#fff'),3);mal(L,matLosa(),true,false)}
  const mp=new T.MeshStandardMaterial({map:R.pasto,vertexColors:true,roughness:1});mp.onBeforeCompile=s=>{VP(s);s.fragmentShader=RUIDO+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   float g1=fbm(vPm.xz*.045),g2=fbm(vPm.xz*.6+9.);float lu=dot(diffuseColor.rgb,vec3(.3,.6,.1));vec3 ve=mix(vec3(.55,1.02,.28),vec3(.85,1.02,.40),smoothstep(.35,.75,g1));diffuseColor.rgb=mix(diffuseColor.rgb,lu*ve*1.2,.85)*(.7+.55*g2);`)};mp.customProgramCacheKey=()=>'pastoconcejo'
  {const A=new Malla(600);A.planoH(D.verde,[con,...HUECOS],.004,C('#ffffff'),3.6);mal(A,mp,true,false)}

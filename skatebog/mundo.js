@@ -1,4 +1,5 @@
 // Levanta el barrio a partir de restrepo.json. Metros; x hacia los cerros (oriente), z hacia el sur.
+import {CHARCO,AGUA} from './motor.js'
 import * as T from 'three'
 export {T}
 const {PI,sin,cos,hypot,floor,ceil,abs,min,max,atan2,round}=Math
@@ -53,13 +54,13 @@ export function matMuro(tex){const m=new T.MeshStandardMaterial({vertexColors:tr
  .replace('#include <roughnessmap_fragment>','float roughnessFactor=roughness-(capa==2.||capa==11.||capa==10.?.42:0.)-.12*tm.a;')}
  m.customProgramCacheKey=()=>'muro';return m}
 // Asfalto con parches, grietas, juntas oscuras y charcos que reflejan el cielo.
-export function matAsfalto(map,normalMap,anden){const m=new T.MeshStandardMaterial({map,normalMap,vertexColors:true,roughness:.93,normalScale:new T.Vector2(1,1)});m.onBeforeCompile=s=>{VERT(s);s.fragmentShader=RUIDO+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+export function matAsfalto(map,normalMap,anden){const m=new T.MeshStandardMaterial({map,normalMap,vertexColors:true,roughness:.93,normalScale:new T.Vector2(1,1)});m.onBeforeCompile=s=>{VERT(s);s.uniforms.ch=AGUA;s.fragmentShader=RUIDO+CHARCO+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  float g1=fbm(vPm.xz*.13),g2=fbm(vPm.xz*.9+40.);
  diffuseColor.rgb*=${anden?'.98+.42*g1':'1.25+.8*g1'};diffuseColor.rgb*=.86+.28*g2;
  ${anden?'float agua=smoothstep(.7,.72,fbm(vPm.xz*.33+90.))*.8;':`float parche=step(.62,rui(floor(vPm.xz*vec2(.16,.21))+3.))*step(.12,fract(vPm.x*.16))*step(.2,fract(vPm.z*.21));diffuseColor.rgb*=1.-.22*parche;
  float gr=abs(fbm(vPm.xz*.55+11.)-.5);diffuseColor.rgb*=1.-.5*(1.-smoothstep(.0,.008,gr))*step(.45,g1);
  float agua=smoothstep(.66,.68,fbm(vPm.xz*.2+90.));`}
- float borde=smoothstep(.0,.5,agua);diffuseColor.rgb*=1.-.48*borde;`)
+ float cha=charco(vPm.xz);agua=max(agua,smoothstep(.22,.27,cha)*step(vPm.y,.06)*step(-.03,vPm.y));float borde=max(smoothstep(.0,.5,agua),smoothstep(-.12,.2,cha)*.8);diffuseColor.rgb*=1.-.48*borde;`)
  .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness-.12*smoothstep(.0,.4,agua),.045,step(.55,agua));')
  .replace('#include <normal_fragment_maps>','vec3 nLisa=normal;\n#include <normal_fragment_maps>\nnormal=normalize(mix(normal,nLisa,agua));')};m.customProgramCacheKey=()=>'asf'+anden;return m}
 export const matPinta=()=>{const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.75,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});m.onBeforeCompile=s=>{VERT(s);s.fragmentShader=RUIDO+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.a=.88*smoothstep(.24,.5,fbm(vPm.xz*2.6)+.25*rui(vPm.xz*23.)-.05);')};return m}

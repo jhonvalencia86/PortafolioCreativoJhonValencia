@@ -18,7 +18,7 @@ export const CHARCO=`uniform vec4 ch[12];
  float rz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hz(i),hz(i+vec2(1,0)),f.x),mix(hz(i+vec2(0,1)),hz(i+vec2(1,1)),f.x),f.y);}
  float charco(vec2 p){float m=-9.;for(int i=0;i<12;i++){vec4 c=ch[i];if(c.z<=0.)break;m=max(m,1.-length((p-c.xy)/c.zw));}if(m<-.6)return -1.;return m+(rz(p*.8+3.)*.6+rz(p*2.1+5.)*.3+rz(p*6.3)*.1-.5)*1.15;}
 `
-export const charcos=l=>Array.from({length:12},(_,i)=>new T.Vector4(...(l?.[i]||[0,0,0,0])))
+export const AGUA={value:Array.from({length:12},()=>new T.Vector4())}
 const POS='uniform sampler2D tZ;uniform mat4 iP;vec3 vp(vec2 u){float z=texture2D(tZ,u).x;vec4 p=iP*vec4(vec3(u,z)*2.-1.,1.);return p.xyz/p.w;}\n'
 export class Motor{
  constructor(R3,E,cam,alta){this.R=R3;this.E=E;this.cam=cam;this.alta=alta;this.pr=1;this.ao={enabled:true};this.q=new FullScreenQuad(null);const h=(o={})=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthBuffer:false,...o})
@@ -40,7 +40,7 @@ export class Motor{
       if(r.z<-.02){vec4 g=P*vec4(r*3000.,1.);vec3 lej=texture2D(tD,clamp(g.xy/g.w*.5+.5,.004,.996)).rgb;vec2 b=smoothstep(vec2(0.),vec2(.06),q)*smoothstep(vec2(0.),vec2(.06),1.-q);lej=mix(lej,texture2D(tD,clamp(q,0.,1.)).rgb,ok*b.x*b.y);k=mix(k,min(lej,vec3(3.)),F*ag);}}}}
    float m=max(dot(v,sol),0.),h=exp(-max(w.y-2.,0.)*.018),f=(1.-exp(-d*de*h))*(1.-cielo);vec3 ai=mix(cn,cs,pow(m,5.)*.75);k=mix(k,ai,f*.8);k+=cs*(pow(m,9.)*.07*(1.-exp(-d*.012))*(1.-cielo)+cielo*(pow(m,420.)*6.*no+pow(m,40.)*.32+pow(m,7.)*.10));
    ${alta?`if(ss.z>.02){vec2 e=(ss.xy-u)/18.;float j=ign(gl_FragCoord.xy),s=0.;for(int i=0;i<18;i++){vec2 q=u+e*(float(i)+j);if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)s+=step(.99999,texture2D(tZ,q).x);}k+=cs*s/18.*ss.z*pow(m,3.)*.17;}`:''}
-   vec2 r=w.xz-pj.xz;float pl=(1.-smoothstep(.75,1.15,length(r)))*step(pj.y-.4,w.y)*step(w.y,pj.y+2.3)*smoothstep(.0,.05,w.y-pj.y);gl_FragColor=vec4(k,1.-pl);}`,{ch:V(charcos()),P:V(cam.projectionMatrix),tZ:V(z),iP,tD:V(this.a.texture),tO:V(this.o2.texture),C:V(cam.matrixWorld),sol:V(this.sol),cs:V(new T.Color()),cn:V(new T.Color()),pj:V(this.pj),ss:V(new T.Vector3()),oc:V(1),no:V(1),de:V(.0012)})
+   vec2 r=w.xz-pj.xz;float pl=(1.-smoothstep(.75,1.15,length(r)))*step(pj.y-.4,w.y)*step(w.y,pj.y+2.3)*smoothstep(.0,.05,w.y-pj.y);gl_FragColor=vec4(k,1.-pl);}`,{ch:AGUA,P:V(cam.projectionMatrix),tZ:V(z),iP,tD:V(this.a.texture),tO:V(this.o2.texture),C:V(cam.matrixWorld),sol:V(this.sol),cs:V(new T.Color()),cn:V(new T.Color()),pj:V(this.pj),ss:V(new T.Vector3()),oc:V(1),no:V(1),de:V(.0012)})
   // Obturador y revelado.
   this.mF=m(RU+POS+`varying vec2 u;uniform sampler2D tD;uniform mat4 C,PV;uniform vec2 px;uniform float t,vel,ex,ob,noc;
    vec3 agx(vec3 v){v=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104)*v;v=clamp((log2(max(v,1e-6))+12.47393)/16.5,0.,1.);vec3 a=v*v,b=a*a;v=15.5*b*a-40.14*b*v+31.96*b-6.868*a*v+.4298*a+.1191*v-.00232;
@@ -53,7 +53,7 @@ export class Motor{
  setPixelRatio(p){this.pr=p}
  setSize(w,h){const W=Math.max(2,Math.round(w*this.pr)),H=Math.max(2,Math.round(h*this.pr)),k=this.alta?.7:.5,w2=Math.ceil(W*k),h2=Math.ceil(H*k);this.a.setSize(W,H);this.b.setSize(W,H);this.o1.setSize(w2,h2);this.o2.setSize(w2,h2);this.bloom?.setSize(W,H);this.mA.uniforms.px.value.set(1/W,1/H);this.mB.uniforms.px.value.set(1/w2,1/h2);this.mF.uniforms.px.value.set(1/W,1/H);this.primero=2}
  // Ajustes de cada escenario.
- clima(cl,dir,agua){const f=this.mC.uniforms;f.ch.value=charcos(agua);this.sol.copy(dir).normalize();f.cs.value.set(cl.sc).multiplyScalar(cl.noche?.0:cl.si*.20);f.cn.value.set(cl.niebla).multiplyScalar(cl.noche?.35:.92);f.no.value=cl.noche?0:1;f.de.value=cl.aire??(cl.noche?.0013:.0006);this.ex=(cl.exp||1)*(cl.rev??(cl.noche?1.7:2.05));if(this.bloom){this.bloom.strength=cl.noche?.42:.13;this.bloom.threshold=cl.noche?.9:1.6;this.bloom.radius=.7}this.primero=2}
+ clima(cl,dir){const f=this.mC.uniforms;this.sol.copy(dir).normalize();f.cs.value.set(cl.sc).multiplyScalar(cl.noche?.0:cl.si*.20);f.cn.value.set(cl.niebla).multiplyScalar(cl.noche?.35:.92);f.no.value=cl.noche?0:1;f.de.value=cl.aire??(cl.noche?.0013:.0006);this.ex=(cl.exp||1)*(cl.rev??(cl.noche?1.7:2.05));if(this.bloom){this.bloom.strength=cl.noche?.42:.13;this.bloom.threshold=cl.noche?.9:1.6;this.bloom.radius=.7}this.primero=2}
  pasa(m,rt){this.q.material=m;this.R.setRenderTarget(rt);this.q.render(this.R)}
  render(){const R=this.R,c=this.cam,ac=R.autoClear;c.updateMatrixWorld();R.autoClear=true;R.setRenderTarget(this.a);R.render(this.E,c);R.autoClear=false;const f=this.mC.uniforms;f.oc.value=this.ao.enabled?1:0;if(this.ao.enabled){this.pasa(this.mA,this.o1);this.pasa(this.mB,this.o2)}
   const s=this.sol.clone().multiplyScalar(1e4).add(c.position).project(c),de=this.sol.clone().transformDirection(c.matrixWorldInverse).z<0;f.ss.value.set(s.x*.5+.5,s.y*.5+.5,de?Math.max(0,1-Math.max(0,Math.max(Math.abs(s.x),Math.abs(s.y))-1)*1.2):0);this.pasa(this.mC,this.b);if(this.bloom)this.bloom.render(R,null,this.b,0,false)
