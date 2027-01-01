@@ -1,4 +1,4 @@
-// Cómo llega cada personaje al escenario: JHXN en bici, FERRU rodando con el bajo y LEO de espaldas en patines.
+// Cómo llega cada personaje al escenario: JHXN en bici, FERRU rodando con la guitarra y LEO de espaldas en patines.
 import {T,C} from './mundo.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {CUBIERTA} from './skater.js'
@@ -53,7 +53,7 @@ export function posa(s,P){const o=s.o,H=s.H,pa=o.parent;s.cuerpo.position.set(0,
  s.pon(H.Head,Q().setFromAxisAngle(EY,P.k[1]).multiply(Q().setFromAxisAngle(EX,P.k[0])).multiply(s.wq.Head));const h={};for(const n of ['Chest','Hand_R','Hand_L'])h[n]=[H[n].getWorldPosition(V()),H[n].getWorldQuaternion(Q()).multiply(s.wq[n].clone().invert())];o.parent=pa;return h}
 // Paso al caminar o correr.
 const paso=(f,L,al,m)=>{f=((f%1)+1)%1;if(f<.5){const p=f*2;return [m,.05*max(0,p-.6)*2.5,L*(.5-p),.55*max(0,p-.6)*2.5,0]}const q=(f-.5)*2,e=q*q*(3-2*q);return [m,al*sin(PI*q)+.05*(1-q),L*(-.5+e),.75*(1-q)-.22*q,0]}
-export const NOM=[['JHXN','Llega en bici'],['FERRU','Llega con su bajo'],['LEO','Llega en su moto'],['BOO','Llega con su perro Chopin']]
+export const NOM=[['JHXN','Llega en bici'],['FERRU','Llega con su guitarra'],['LEO','Llega en su moto'],['BOO','Llega con su perro Chopin']]
 export class Llegada{
  // via(u,v): punto del mundo a u metros de la salida hacia adelante y v a la derecha, con su rumbo.
  constructor(o){Object.assign(this,o);this.t=0;this.q=this.quien;this.fin=false;this.n=0;this.mo=[];const s=this.s;s.tabla.position.x=0;s.G.visible=true;this.T=[6.35,5.0,7.0,6.7][this.q];if(this.q===0){this.b=bici();this.gr.add(this.b.G);this.P=pose();this.f=0;const c=s.L?.cue;this.at=/morral|mochila|corona|guitarra/.test(c)?-.385:-.215}else if(this.q===2){this.b=moto();this.gr.add(this.b.G);this.P=pose();this.bo=s.acc.filter(a=>/Foot/.test(a.parent?.name||''));this.cuel=new T.Group();this.bo.forEach((a,i)=>{const c=a.clone(true);c.position.set(i?-.155:.155,.52,-.60);c.rotation.set(-.35,i?.2:-.2,0);c.scale.setScalar(1);c.visible=true;this.cuel.add(c)});this.b.G.add(this.cuel);this.calza(false)}else if(this.q===3){this.P=pose();s.G.quaternion.identity()}else{this.po=-12.5;s.G.quaternion.identity()}}
