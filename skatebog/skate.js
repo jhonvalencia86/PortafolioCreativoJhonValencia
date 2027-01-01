@@ -320,13 +320,13 @@ const vm=V(4.5,1,236);let vn=0
 // Desde dónde se mira al personaje en cada escenario sin que nada lo tape.
 const VISTA={'francia':.785,'calera':-0.393,'sancris':0.393,'guavio':-0.785}
 // ---------- Radio ----------
-let tr1;son.avisa=q=>{const x=$('radio');x.querySelector('b').textContent=q.t;x.querySelector('span').textContent=q.g;if(modo==='juego')x.classList.add('ver');clearTimeout(tr1);tr1=setTimeout(()=>x.classList.remove('ver'),4200);$('tema').textContent=q.t;$('temg').textContent=q.g}
+let tr1;son.avisa=q=>{const x=$('radio');x.querySelector('b').textContent=q.t;x.querySelector('span').textContent=q.g;if(modo==='juego')x.classList.add('ver');clearTimeout(tr1);tr1=setTimeout(()=>x.classList.remove('ver'),4200);$('tema').textContent=q.t;gr0=q.g;$('temg').textContent=q.g};let gr0='Radio';son.carga=v=>{$('temg').textContent=v==='si'?'Cargando…':v==='sin'?'Sin conexión':gr0}
 // Radio de la portada y opciones.
 const ICO={si:'<path d="M5 4h5v16H5zM14 4h5v16h-5z"/>',no:'<path d="M7 4l14 8-14 8z"/>'}
 function pintaR(){const v=!son.a.paused;$('rt').firstElementChild.innerHTML=v?ICO.si:ICO.no;$('rt').setAttribute('aria-label',v?'Pausar':'Reproducir');$('mu').textContent=$('om').textContent='Música: '+(son.mus?'sí':'no')}
 son.a.addEventListener('play',pintaR);son.a.addEventListener('pause',pintaR)
 const prende=()=>{if(!son.mus)son.mus=true;son.inicia();son.calla(false)}
-$('rt').onclick=()=>{if(son.a.paused)prende();else son.musica();pintaR()};$('ra').onclick=()=>{prende();son.pasa(-1)};$('rn').onclick=()=>{prende();son.pasa(1)}
+$('rt').onclick=()=>{if(son.a.paused)prende();else son.musica();pintaR()};$('ra').onclick=()=>{const s=son.a.src;prende();if(s)son.pasa(-1)};$('rn').onclick=()=>{const s=son.a.src;prende();if(s)son.pasa(1)}
 $('bo2').onclick=()=>{pintaR();const tx=$('tec');tx.dataset.o??=tx.textContent;tx.textContent=tx.dataset.o+(ROL()?' Con LEO, en la baranda: Truco cambia de grind (izquierda Mizou, derecha PStar, arriba Sweatstance, abajo UFO; sin dirección va pasando por los 12) y Saltar te baja. En el aire, sostén Agarrar y toca Truco para cambiar de agarre. Si entras con media vuelta sale Alleyoop o Truespin.':'');$('og').textContent=$('gf').textContent;$('opc').hidden=false};$('om').onclick=()=>{son.a.paused&&!son.c?prende():son.musica();pintaR()};$('og').onclick=()=>$('gf').click();$('cr').onclick=()=>$('cre').hidden=false;$('te').onclick=()=>$('ter').hidden=false
 for(const h of [$('opc'),$('cre'),$('ter')]){h.onclick=e=>{if(e.target===h||e.target.className==='cie')h.hidden=true};addEventListener('keydown',e=>{if(e.code==='Escape')h.hidden=true})}
 

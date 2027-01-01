@@ -4,9 +4,17 @@ export const TEMAS=[{t:'Dame la Oportunidad',g:'Chrome Lovers',f:'chrome-dame-la
 // Cuántos temas de Chrome Lovers hay al comienzo de la lista: con uno de ellos arranca la radio.
 const NC=TEMAS.filter(q=>q.g==='Chrome Lovers').length
 export class Audio{
- constructor(){this.mus=true;this.lista=[...TEMAS];this.k=0;this.avisa=()=>{};const a=this.a=new window.Audio();a.preload='none';a.addEventListener('ended',()=>this.lista[this.k].niv?this.pon(this.k):this.pasa(1));a.addEventListener('error',()=>{if(a.src&&this.lista.length>1&&!(this.fal=(this.fal||0)+1>3))this.pasa(1)})}
- pon(k){this.k=(k+this.lista.length)%this.lista.length;const q=this.lista[this.k];this.a.src=q.f;if(this.mus)this.a.play().then(()=>{this.fal=0;this.avisa(q)}).catch(()=>{});else this.avisa(q)}
- pasa(d){const n=this.lista.length;let k=this.k;for(let i=0;i<n;i++){k=(k+d+n)%n;const v=this.lista[k].niv;if(!v||v===this.niv)break}this.pon(k)}
+ constructor(){this.mus=true;this.carga=()=>{};this.lista=[...TEMAS];this.k=0;this.avisa=()=>{};const a=this.a=new window.Audio();a.preload='none';a.addEventListener('ended',()=>this.lista[this.k].niv?this.pon(this.k):this.pasa(1));
+  // Si una canción no carga, se intenta otra vez y solo después se pasa a la siguiente.
+  a.addEventListener('error',()=>{if(!a.src||!a.error)return;const k=this.k;this.fal=(this.fal||0)+1;if(this.fal>4){this.carga('sin');return}setTimeout(()=>{if(this.k!==k||!this.mus)return;if(this.fal%2)this.pon(k);else this.pasa(1)},700)})
+  a.addEventListener('playing',()=>{this.fal=0;this.carga('')});a.addEventListener('waiting',()=>this.carga('si'))
+  // Deja lista la siguiente para que no haya silencio entre canciones.
+  a.addEventListener('timeupdate',()=>{if(this.prev!==this.k&&a.duration&&a.currentTime>a.duration*.6){this.prev=this.k;const q=this.lista[this.sig(1)];if(q&&!/^blob:/.test(q.f)&&q!==this.lista[this.k])fetch(q.f).then(r=>r.blob()).catch(()=>{})}})
+  // Al salir del juego la música para; al volver, sigue. También revive el audio tras una llamada o un bloqueo.
+  const vive=()=>{if(this.c&&this.c.state!=='running')this.c.resume?.().catch?.(()=>{})};document.addEventListener('visibilitychange',()=>{if(document.hidden){this.iba=!a.paused;if(this.iba)a.pause()}else{vive();if(this.iba&&this.mus)a.play().catch(()=>{});this.iba=false}});for(const e of ['pointerdown','touchend','keydown'])addEventListener(e,vive,{passive:true,capture:true})}
+ pon(k){this.k=(k+this.lista.length)%this.lista.length;const q=this.lista[this.k];this.a.src=q.f;this.avisa(q);if(this.mus){this.carga('si');this.a.play().catch(e=>{if(e.name==='NotAllowedError')this.carga('')})}}
+ sig(d){const n=this.lista.length;let k=this.k;for(let i=0;i<n;i++){k=(k+d+n)%n;const v=this.lista[k].niv;if(!v||v===this.niv)break}return k}
+ pasa(d){this.pon(this.sig(d))}
  // Un nivel puede tener canción propia: arranca al entrar y se repite hasta que la cambien. La música de cada quien manda.
  nivel(id){if(this.niv===id)return;this.niv=id;const j=this.prop?-1:this.lista.findIndex(q=>q.niv===id);if(j>=0)this.pon(j);else if(this.lista[this.k].niv)this.pon(Math.floor(Math.random()*NC))}
  mias(fs){const n=[...fs].filter(f=>/^audio|\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.type||f.name)).map(f=>({t:f.name.replace(/\.[^.]+$/,'').slice(0,40),g:'tu música',f:URL.createObjectURL(f)}));if(!n.length)return 0;this.prop=true;this.lista=[...n,...TEMAS];this.pon(0);return n.length}
