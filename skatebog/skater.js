@@ -9,7 +9,7 @@ export const CUBIERTA=.128
 
 export function tabla(R,L){
  const g=new T.Group(),n=26,LG=.41,W=.107,pt=[],arr=t=>{const z=t*LG,a=abs(t);const y=.108+(a>.62?(a-.62)**1.35*.36:0);const w=a>.68?W*sqrt(max(0,1-((a-.68)/.32)**2.3)):W;return [z,y,w]}
- const tx=R.tablas.clone();tx.repeat.set(1/17,1);tx.offset.set(L.tabla/17,0);tx.needsUpdate=true
+ const tx=R.tablas.clone();tx.repeat.set(1/18,1);tx.offset.set(L.tabla/18,0);tx.needsUpdate=true
  const cara=(s,dy,inv)=>{const p=[],u=[],ix=[];for(let i=0;i<=n;i++){const [z,y,w]=arr(-1+2*i/n);for(let j=0;j<=4;j++){const v=-1+j/2;p.push(v*w*s,y+dy+v*v*.008,z);u.push((v+1)/2,i/n)}}for(let i=0;i<n;i++)for(let j=0;j<4;j++){const a=i*5+j;ix.push(...(inv?[a,a+1,a+5,a+1,a+6,a+5]:[a,a+5,a+1,a+1,a+5,a+6]))}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('uv',new T.Float32BufferAttribute(u,2));G.setIndex(ix);G.computeVertexNormals();return G}
  const lija=new T.Mesh(cara(1,.014,false),new T.MeshStandardMaterial({color:OPC.col[L.lija],roughness:.96})),aba=new T.Mesh(cara(1,0,true),new T.MeshStandardMaterial({map:tx,roughness:.35}))
  const cp=[],ci=[];for(let i=0;i<=n;i++){const [z,y,w]=arr(-1+2*i/n);cp.push(-w,y+.008,z,-w,y+.022,z,w,y+.008,z,w,y+.022,z)}for(let i=0;i<n;i++){const a=i*4;ci.push(a,a+4,a+1,a+1,a+4,a+5,a+2,a+3,a+6,a+3,a+7,a+6)}const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cp,3));cg.setIndex(ci);cg.computeVertexNormals();const can=new T.Mesh(cg,new T.MeshStandardMaterial({color:'#c98f55',roughness:.6,side:T.DoubleSide}))
