@@ -101,7 +101,7 @@ export class Skater{
  objetivo(e){const P={...POSE},t=this.t,s=sin(t*2.1),s2=sin(t*3.3+1)
   if(e.modo==='foto'){Object.assign(P,e.pose);return P}
   if(e.modo==='menu'){Object.assign(P,{c:.12,ay0:-.5,az0:.2,ay1:-.5,az1:-.24});return P}
-  P.az0+=s*.03;P.ay1+=s2*.03;P.lx=e.curva*(e.fis?.10:.3);const ag=e.tuck||0;P.hx-=e.curva*.07;P.ay0+=e.curva*.12;P.ay1-=e.curva*.12;P.c+=min(.24,e.v*.021);P.adel+=min(.12,e.v*.01)
+  P.az0+=s*.03;P.ay1+=s2*.03;P.lx=e.curva*(e.fis?.10:.3);const ag=e.tuck||0;P.hx-=e.curva*.07;P.ay0+=e.curva*.12;P.ay1-=e.curva*.12;P.c+=min(.30,e.v*.03)+(e.modo==='suelo'?.09:0);P.adel+=min(.16,e.v*.015);if(e.modo==='suelo'){const q=min(1,e.v/6),k=abs(e.curva);P.ax0+=.07*q;P.ax1-=.07*q;P.ay0+=.06*q+.16*k;P.ay1+=.05*q+.16*k;P.az0+=.07*k;P.az1-=.09*k}
   if(e.modo==='suelo'){
    if(e.empuja>0){const p=1-e.empuja,k=sin(PI*min(1,p*1.02));P.yaw=-.55;P.fa0=-.25;P.fz0=.16;P.adel=.42;P.c=.32+.12*k;P.hz=.12;P.hx=-.03;P.gira=.1
     // El pie de atrás baja, barre el piso y vuelve.
