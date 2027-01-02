@@ -1,5 +1,6 @@
 // Vehículos en instancias con dos niveles de detalle, personas animadas y la pose de manejar moto.
 import {malla} from './chopin.js'
+import {cuerpoPeluche,calidad} from './gallardo.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
@@ -21,8 +22,8 @@ export async function cargar(alta,avance){
  // Muros: arreglo de texturas, color en RGB y altura en A.
  const S=alta?512:256,NC=17,dat=new Uint8Array(S*S*4*NC),c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});for(let k=0;k<NC;k++){g.drawImage(mur,0,k*512,512,512,0,0,S,S);const a=g.getImageData(0,0,S,S).data;g.drawImage(rel,0,k*512,512,512,0,0,S,S);const b=g.getImageData(0,0,S,S).data,o=k*S*S*4;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=((S-1-y)*S+x)*4,j=o+(y*S+x)*4;dat[j]=a[i];dat[j+1]=a[i+1];dat[j+2]=a[i+2];dat[j+3]=b[i]}}
  const muros=new T.DataArrayTexture(dat,S,S,NC);muros.format=T.RGBAFormat;muros.colorSpace=T.SRGBColorSpace;muros.wrapS=muros.wrapT=T.RepeatWrapping;muros.minFilter=T.LinearMipmapLinearFilter;muros.magFilter=T.LinearFilter;muros.generateMipmaps=true;muros.anisotropy=alta?8:4;muros.needsUpdate=true
- const ex=await extra,mk=i=>{const t=tex(ex[i],0);t.flipY=false;return t}
- return {mas:[0,1,2,12,16].map(mk),chopin:ex[13],elenco:tex(ex[14],0),fondo:tex(ex[15],0),est:tex(ex[3],1),tablas:tex(ex[4],1),afiches:tex(ex[5],1),medias:ex[6],losa:tex(ex[7],0,1),merch:tex(ex[9],1),grafm:tex(ex[10],1),grafp:tex(ex[11],1),muros,asfalto:tex(asf,1,1),asfaltoN:tex(asfN,0,1),anden:tex(and,1,1),andenN:tex(andN,0,1),pasto:tex(pasto,1,1),hojas:tex(hojas,1),hojas2:tex(hojas2,1),cielo:tex(cielo,1),lamina:{tex:tex(lam,1),tabla:lamT},veh:vj,bin:vb,gente:gl}
+ const ex=await extra;calidad(alta);ex[6].gallardo=ex[6].jhxn;const mk=i=>{const t=tex(ex[i],0);t.flipY=false;return t}
+ return {peluche:cuerpoPeluche(gl[0]),mas:[0,1,2,12,16,0].map(mk),chopin:ex[13],elenco:tex(ex[14],0),fondo:tex(ex[15],0),est:tex(ex[3],1),tablas:tex(ex[4],1),afiches:tex(ex[5],1),medias:ex[6],losa:tex(ex[7],0,1),merch:tex(ex[9],1),grafm:tex(ex[10],1),grafp:tex(ex[11],1),muros,asfalto:tex(asf,1,1),asfaltoN:tex(asfN,0,1),anden:tex(and,1,1),andenN:tex(andN,0,1),pasto:tex(pasto,1,1),hojas:tex(hojas,1),hojas2:tex(hojas2,1),cielo:tex(cielo,1),lamina:{tex:tex(lam,1),tabla:lamT},veh:vj,bin:vb,gente:gl}
 }
 
 export class Flota{
