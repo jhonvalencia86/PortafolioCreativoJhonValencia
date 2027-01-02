@@ -3,7 +3,7 @@ import {viste as vistePar} from './parche.js'
 import {T,C} from './mundo.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
 import {resorte,Trapo} from './cuerpo.js'
-import {disfraz} from './gallardo.js'
+import {disfraz} from './fabricio.js'
 import {viste,pinta,medidas,accesorios,patines,GENTE,OPC,ponMerch} from './traje.js'
 const {PI,sin,cos,min,max,abs,hypot,sqrt}=Math,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion(),EX=V(1,0,0),EY=V(0,1,0),EZ=V(0,0,1)
 export const CUBIERTA=.128

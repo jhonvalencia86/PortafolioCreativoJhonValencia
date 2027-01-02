@@ -35,6 +35,7 @@ if(!guarda.nf){guarda.nf=1;for(const q of [guarda.L,...(guarda.Ls||[])])if(q&&q.
 // La pinta nueva de JHXN llega a quien tenía la de antes sin cambios.
 if(!guarda.jx57){guarda.jx57=1;guarda.Ls??=[];const v=q=>q&&(q.quien||0)===0&&q.est==='9'&&q.cab==='atras'&&q.cabC===14;if(v(guarda.Ls[0]))guarda.Ls[0]=null;if(v(guarda.L))guarda.L={...BASE,...LOOKS[0]}}
 if(!guarda.jx59){guarda.jx59=1;for(const q of [guarda.L,...(guarda.Ls||[])])if(q&&(q.quien||0)===0&&q.cara==='arriba')q.cara='0'}
+if(!guarda.jx62){guarda.jx62=1;if(guarda.Ls?.[5])guarda.Ls[5]=null;if(guarda.L?.quien===5)guarda.L={...BASE,...LOOKS[5]}}
 // Atributos de quien patina: 80 es el punto medio.
 const QN=()=>GENTE[guarda.L.quien],at=k=>(QN().s[k]-80)/100;
 
@@ -109,7 +110,7 @@ function vert(q,extra=0){const vy=max(3.2,S.v)*.97+extra,lat=(S.vx||0)*q.fv[0]+(
 // Trucos especiales: Bogotá Flip (JHXN), Riff Grind (FERRU) y Flow Bogotá (LEO).
 function flow(){S.flow=9;S.fn=0;son.especial();flota1('Flow Bogotá','¡ESPECIAL!');avisa('¡Flow Bogotá! Cada truco te da impulso',2.6);if(S.est==='suelo'){S.v=max(S.v,10);ollie(.9)}impulso()}
 function impulso(){S.fn++;if((combo.b||0)<8)combo.b=(combo.b||0)+1;if(S.est==='aire'&&!S.vert){const v=hypot(S.vx,S.vz),k=min(12.5,v+.8)/max(1,v);if(v>1&&k>1){S.vx*=k;S.vz*=k}}else S.v=min(12.5,S.v+1.3);S.im=1;if(S.fn===4)ev('mortal',1)}
-function especial(d){if(PIO()){S.al=1.7;S.fl={d,t:0,n:['Vuelo Criollo',4300,{tz:2,ty:1}],mortal:1};son.especial();son.canta();flota1('Vuelo Criollo','¡ESPECIAL!');return}S.fl={d,t:0,n:['Bogotá Flip',4600,{tz:2,ty:2}],mortal:1};son.especial();flota1('Bogotá Flip','¡ESPECIAL!')}
+function especial(d){if(PIO()){S.al=.75;S.fl={d,t:0,n:['Pollo Flip',5200,{tz:3,ty:1}],mortal:1};const v=hypot(S.vx,S.vz),k=min(12.5,v+2.4)/max(1,v);if(!S.vert&&v>1&&k>1){S.vx*=k;S.vz*=k}S.im=1;espe=.35;son.especial();son.pia(4);flota1('Pollo Flip','¡ESPECIAL!');return}S.fl={d,t:0,n:['Bogotá Flip',4600,{tz:2,ty:2}],mortal:1};son.especial();flota1('Bogotá Flip','¡ESPECIAL!')}
 // Chopin Run (BOO): manual, salto y grind enlazados; Chopin ladra y corre con él.
 function chopinRun(){S.flow=10;S.fn=0;S.kr={};son.especial();ladra(2);flota1('Chopin Run','¡ESPECIAL!');avisa('¡Chopin Run! Enlaza manual, salto y grind',2.8);if(S.est==='suelo')S.v=max(S.v,9)}
 function enlaza(k){const q=k==='manual'?'manual':k==='grind'?'grind':'salto';if(!S.kr||S.kr[q])return;S.kr[q]=1;impulso();if(S.kr.manual&&S.kr.salto&&S.kr.grind){S.kr={};combo.pts+=3200;if((combo.b||0)<8)combo.b=(combo.b||0)+1;flota1('Chopin Run completo','+3200');ladra(3);ev('mortal',1)}}
@@ -337,7 +338,7 @@ let EL=null,toca=null,mov=0;const QUIETO=matchMedia('(prefers-reduced-motion:red
 function zonaE(){const p=$('ficha').getBoundingClientRect(),w=innerWidth,h=innerHeight;return p.width>w*.8?{x:0,y:0,w,h:p.top+18}:{x:0,y:0,w:p.left+14,h}}
 function midE(){const z=EL.z=zonaE(),s=$('eli').style;s.setProperty('--fx',(z.w>=innerWidth?innerWidth:z.w-14)+'px');s.setProperty('--fb',z.h+'px');s.setProperty('--fy',z.h*.60+'px')}
 // Color claro de fondo y tono fuerte de las barras de cada uno.
-const TONO=['#ffc814','#ff5a2e','#2fb6ff','#3fdc86','#ff8a12','#35c9d6']
+const TONO=['#ffc814','#ff5a2e','#2fb6ff','#3fdc86','#ff8a12','#ffd21f']
 function fichaE(){const g=GENTE[guarda.L.quien];$('fn').textContent=g.n;$('fc').textContent=`${g.c} · ${g.r} · ${g.st}`;$('fe').textContent=g.esp;$('fd').textContent=g.ed;$('fr').textContent='Patinar con '+g.n;$('eli').classList.toggle('lar',g.n.length>6);const l=$('fa2');if(!l.children.length)l.innerHTML=ATR.map(()=>'<li><em></em><u><s></s></u><b></b></li>').join('');ATR.forEach(([k,n],i)=>{const q=l.children[i];q.children[0].textContent=g[k]||n;q.children[1].firstElementChild.style.width=g.s[k]+'%';q.children[2].textContent=g.s[k]});$('fp').innerHTML=GENTE.map((q,i)=>`<i class="${i===guarda.L.quien?'on':''}"></i>`).join('');const c=TONO[guarda.L.quien],f=$('ficha');$('eli').style.setProperty('--f',c);$('fn').dataset.n=g.n;EL.tono(c);f.classList.remove('va');void f.offsetWidth;f.classList.add('va')}
 function eligePersonaje(){if(!R||ocup||modo==='carga')return;EL??=new Elige(R3,R.elenco,R.fondo,ENV,alta);$('ini').hidden=$('ves').hidden=true;$('eli').hidden=false;skr.cuerpo.visible=true;skr.tabla.scale.setScalar(1);skr.tabla.position.set(0,.09,0);if(chopin)chopin.G.visible=false;fichaE();EL.entra(guarda.L.quien,skr,zonaE());midE();modo='elige'}
 function otro(d){if(modo!=='elige')return;const a=guarda.L,v=(a.quien+d+GENTE.length)%GENTE.length;guarda.Ls[a.quien]=a;guarda.L={...BASE,...LOOKS[v],...(guarda.Ls[v]||{}),quien:v};quien();graba();EL.cambia(v,d,skr);fichaE();midE();if(son.c)son.pop()}
